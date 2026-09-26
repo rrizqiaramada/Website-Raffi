@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raffi's Website — Digital Psychology</title>
+<meta name="description" content="Portfolio of Muhammad Raffi Rizqiaramada, Digital Psychology student at BINUS University. Exploring human behavior, technology, and digital experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-mark">RAFFI'S WEBSITE</div>
+</div>
+
+<!-- Ambient cursor glow -->
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <a href="#home" class="nav-mark">Raffi's Website</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" data-nav="home">Home</a></li>
+    <li><a href="#about" data-nav="about">About</a></li>
+    <li><a href="#works" data-nav="works">Works</a></li>
+    <li><a href="#journey" data-nav="journey">Journey</a></li>
+    <li><a href="#creative" data-nav="creative">Creative</a></li>
+    <li><a href="#contact" data-nav="contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <div class="hero-inner">
+    <p class="hero-eyebrow reveal-text">Digital Psychology Student — BINUS University, B29</p>
+    <h1 class="hero-name">
+      <span class="reveal-line"><span>MUHAMMAD RAFFI</span></span>
+      <span class="reveal-line"><span>RIZQIARAMADA</span></span>
+    </h1>
+    <p class="hero-desc reveal-text">Exploring the space between human behavior, technology, and digital experiences.</p>
+    <div class="hero-cta reveal-text">
+      <a href="#works" class="btn btn-primary">Explore My Work</a>
+      <a href="#about" class="btn btn-ghost">About Me</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <span></span>
+    <p>Scroll</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="section-inner about-grid">
+      <div class="about-left reveal-up">
+        <h2 class="section-title">Who am I?</h2>
+        <p class="about-bio">
+          I'm a Digital Psychology student interested in how people think, behave, and respond to
+          technology. My experience combines marketing, photography, research, and creative work.
+        </p>
+        <p class="about-bio">
+          I enjoy creating work that communicates clearly, feels relevant to its audience, and
+          connects human behavior with digital experiences.
+        </p>
+
+        <div class="about-block">
+          <h3>Education</h3>
+          <p>BINUS University — Digital Psychology, 2025–present</p>
+        </div>
+        <div class="about-block">
+          <h3>Interests</h3>
+           <p>Marketing, photography, digital psychology, visual communication, and creative projects.</p>
+        </div>
+      </div>
+
+      <div class="about-right reveal-up">
+        <div class="identity-map" id="identityMap">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED WORK -->
+  <section class="section works" id="works">
+    <div class="section-inner">
+      <div class="works-head reveal-up">
+        <h2 class="section-title">Experience &amp; Works</h2>
+        <p class="section-sub">A selection of professional, creative, and academic experiences.</p>
+      </div>
+
+      <div class="filter-bar reveal-up" id="filterBar">
+        <!-- filled by JS -->
+      </div>
+
+      <div class="works-list" id="worksList">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW I THINK -->
+  <section class="section think" id="think">
+    <div class="section-inner">
+      <h2 class="section-title reveal-up">How I Think</h2>
+      <p class="section-sub reveal-up">The process behind every project, whether it's research, design, or a personal experiment.</p>
+
+      <div class="think-flow" id="thinkFlow">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="section journey" id="journey">
+    <div class="section-inner">
+      <h2 class="section-title reveal-up">Journey</h2>
+      <div class="timeline" id="timeline">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATIVE CORNER -->
+  <section class="section creative" id="creative">
+    <div class="section-inner">
+      <h2 class="section-title reveal-up">Creative Corner</h2>
+      <p class="section-sub reveal-up">Photography and visual work made outside the brief.</p>
+      <div class="masonry" id="masonry">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SMALL INTERACTIVE EXPERIENCE -->
+  <section class="section curious">
+    <div class="section-inner curious-inner reveal-up">
+      <p class="curious-hint">Move your cursor around.</p>
+      <button class="curious-trigger" id="curiousTrigger">Curious about what happens behind the interface?</button>
+      <p class="curious-message" id="curiousMessage" hidden>
+        Every interface is designed for someone.<br>
+        I'm interested in understanding who that someone is.
+      </p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section skills" id="skills">
+    <div class="section-inner">
+      <h2 class="section-title reveal-up">Skills</h2>
+      <div class="constellation" id="constellation">
+        <!-- filled by JS -->
+      </div>
+      <p class="skill-desc" id="skillDesc">Hover a skill to learn more.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="section-inner contact-inner reveal-up">
+      <h2 class="section-title">Let's create something meaningful.</h2>
+      <p class="contact-text">
+        Whether it's a digital experience, research idea, creative project, or simply a
+        conversation about psychology and technology.
+      </p>
+      <a href="mailto:raffi.rizqiaramada@example.com" class="btn btn-primary contact-cta">Get in touch →</a>
+
+      <div class="contact-links">
+        <a href="mailto:raffi.rizqiaramada@example.com">Email</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="section-inner footer-inner">
+    <div>
+      <p class="footer-name">Muhammad Raffi Rizqiaramada</p>
+      <p class="footer-role">Digital Psychology @ BINUS University</p>
+    </div>
+    <p class="footer-tag">Designed &amp; built with curiosity. © <span id="year"></span></p>
+  </div>
+</footer>
+
+<!-- PROJECT DETAIL MODAL -->
+<div class="modal" id="projectModal" aria-hidden="true">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-back" id="modalClose">← Back to Projects</button>
+    <div class="modal-content" id="modalContent">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">Esc</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">←</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">→</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
