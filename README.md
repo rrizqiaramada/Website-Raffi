@@ -15,8 +15,10 @@ The site uses hash-based client-side routes, so it works on static hosting:
 - `#/playground` — creative photography
 - `#/contact` — contact details and social links
 
-The boot animation appears once per browser session. Gallery images open in a
-lightbox; Escape closes it, and the arrow keys move between photos.
+The boot animation appears once per browser session, with a timed progress
+sequence and a skippable curtain reveal. To replay it on every refresh while
+testing, set `previewEveryRefresh` to `true` in `script.js`. Gallery images open
+in a lightbox; Escape closes it, and the arrow keys move between photos.
 
 ## Folder structure
 

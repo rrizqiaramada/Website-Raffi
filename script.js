@@ -506,33 +506,76 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 
 function boot() {
   const loader = document.querySelector("#loader");
-  if (sessionStorage.getItem("portfolio-booted") === "yes" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const skip = document.querySelector("#loaderSkip");
+  const progress = document.querySelector("#loaderProgress");
+  const progressTrack = document.querySelector(".progress-track");
+  const percent = document.querySelector("#loaderPercent");
+  const status = document.querySelector("#loaderStatus");
+  const previewEveryRefresh = false;
+
+  if ((!previewEveryRefresh && sessionStorage.getItem("portfolio-booted") === "yes") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     loader.remove();
+    document.body.classList.remove("is-booting");
     navigate();
     return;
   }
-  sessionStorage.setItem("portfolio-booted", "yes");
-  const progress = document.querySelector("#loaderProgress");
-  const percent = document.querySelector("#loaderPercent");
-  const status = document.querySelector("#loaderStatus");
+  if (!previewEveryRefresh) sessionStorage.setItem("portfolio-booted", "yes");
+
+  const stages = [
+    { start: 0, end: 850, moveUntil: 650, from: 0, to: 30, message: "Booting workspace..." },
+    { start: 850, end: 1700, moveUntil: 1500, from: 30, to: 65, message: "Sticking polaroids..." },
+    { start: 1700, end: 2550, moveUntil: 2350, from: 65, to: 88, message: "Arranging folders..." },
+    { start: 2550, end: 3000, moveUntil: 3000, from: 88, to: 100, message: "Ready." }
+  ];
+  const progressDuration = 3000;
+  const revealDelay = 450;
+  const curtainDuration = 800;
   const start = performance.now();
-  const duration = 1550;
-  const tick = now => {
-    const amount = Math.min((now - start) / duration, 1);
-    const value = Math.round(amount * 100);
+  let animationFrame;
+  let dismissTimer;
+  let isDismissing = false;
+
+  const updateProgress = value => {
     progress.style.width = `${value}%`;
     percent.textContent = `${value}%`;
-    status.textContent = value < 36 ? "Loading assets..." : value < 76 ? "Sticking polaroids..." : "Ready.";
-    if (amount < 1) requestAnimationFrame(tick);
-    else {
-      window.setTimeout(() => {
-        loader.classList.add("loader-done");
-        navigate();
-        window.setTimeout(() => loader.remove(), 650);
-      }, 120);
+    progressTrack.setAttribute("aria-valuenow", String(value));
+  };
+
+  const dismiss = () => {
+    if (isDismissing) return;
+    isDismissing = true;
+    cancelAnimationFrame(animationFrame);
+    window.clearTimeout(dismissTimer);
+    status.textContent = "Ready.";
+    updateProgress(100);
+    loader.classList.add("loader-done");
+    navigate();
+    window.setTimeout(() => {
+      document.body.classList.remove("is-booting");
+      loader.remove();
+    }, curtainDuration);
+  };
+
+  skip.addEventListener("click", dismiss);
+
+  const tick = now => {
+    const elapsed = Math.min(now - start, progressDuration);
+    const stage = stages.find(item => elapsed < item.end) || stages[stages.length - 1];
+    const movement = Math.min(1, (elapsed - stage.start) / (stage.moveUntil - stage.start));
+    const eased = 1 - Math.pow(1 - movement, 3);
+    const value = Math.round(stage.from + (stage.to - stage.from) * eased);
+
+    status.textContent = stage.message;
+    updateProgress(value);
+
+    if (elapsed < progressDuration) {
+      animationFrame = requestAnimationFrame(tick);
+    } else {
+      dismissTimer = window.setTimeout(dismiss, revealDelay);
     }
   };
-  requestAnimationFrame(tick);
+
+  animationFrame = requestAnimationFrame(tick);
 }
 
 boot();

@@ -57,9 +57,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid #2563eb; outline-offs
   display: grid;
   place-items: center;
   background: var(--paper);
-  transition: transform .65s var(--ease), visibility .65s;
+  transition: transform .8s cubic-bezier(.76, 0, .24, 1), visibility 0s linear .8s;
+  will-change: transform;
 }
-.loader-done { visibility: hidden; transform: translateY(-102%); }
+.loader-done { visibility: hidden; transform: translateY(-102%); pointer-events: none; }
 .loader-window { width: min(380px, calc(100vw - 48px)); border: 1.5px solid var(--ink); background: var(--paper); padding: 18px 20px; box-shadow: 5px 5px 0 var(--ink); }
 .loader-title { display: flex; align-items: center; gap: 12px; padding-bottom: 15px; border-bottom: 1px solid var(--line); font: 10px var(--mono); letter-spacing: .06em; }
 .window-dots { display: flex; gap: 4px; }
@@ -67,10 +68,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid #2563eb; outline-offs
 .window-dots i:nth-child(2), .window-controls i:nth-child(2) { background: var(--yellow); }
 .window-dots i:nth-child(3), .window-controls i:nth-child(3) { background: var(--mint); }
 .loader-status, .loader-percent { font: 11px var(--mono); }
-.loader-status { margin: 20px 0 10px; }
+.loader-status { min-height: 16px; margin: 20px 0 10px; }
 .progress-track { height: 12px; border: 1px solid var(--ink); padding: 2px; }
-.progress-track span { display: block; width: 0; height: 100%; background: var(--yellow); transition: width .1s linear; }
+.progress-track span { display: block; width: 0; height: 100%; background: var(--yellow); }
 .loader-percent { display: block; margin-top: 8px; text-align: right; }
+.loader-skip { position: absolute; right: max(24px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); border: 1px solid var(--ink); padding: 8px 11px; background: rgba(249, 248, 246, .8); color: var(--muted); font: 9px var(--mono); cursor: pointer; transition: background .2s, color .2s; }
+.loader-skip:hover, .loader-skip:focus-visible { background: var(--yellow); color: var(--ink); }
 
 /* Persistent window navigation */
 .window-bar {
@@ -117,6 +120,27 @@ button:focus-visible, a:focus-visible { outline: 2px solid #2563eb; outline-offs
 .page-shell.page-leaving { opacity: 0; transform: translateY(8px); }
 .page-shell.page-entering { animation: pageIn .45s var(--ease) both; }
 @keyframes pageIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.home-hero .hero-label, .home-hero .hero-name, .home-hero .hero-tagline, .home-hero .hero-actions, .home-hero .hero-index, .home-hero .sticker, .home-hero .star-sticker, .intro-polaroid, .intro-photo-details {
+  transition: opacity .65s var(--ease), transform .75s var(--ease);
+}
+.home-hero .hero-label { transition-delay: .04s; }
+.home-hero .sticker-top { transition-delay: .08s; }
+.home-hero .hero-name { transition-delay: .12s; }
+.home-hero .star-sticker { transition-delay: .2s; }
+.home-hero .sticker-side { transition-delay: .24s; }
+.home-hero .hero-tagline { transition-delay: .28s; }
+.home-hero .hero-actions { transition-delay: .38s; }
+.home-hero .hero-index { transition-delay: .46s; }
+.intro-polaroid { transition-delay: .48s; }
+.intro-photo-details { transition-delay: .62s; }
+body.is-booting .home-hero .hero-label, body.is-booting .home-hero .hero-name, body.is-booting .home-hero .hero-tagline, body.is-booting .home-hero .hero-actions, body.is-booting .home-hero .hero-index, body.is-booting .home-hero .sticker, body.is-booting .home-hero .star-sticker, body.is-booting .intro-polaroid, body.is-booting .intro-photo-details {
+  opacity: 0;
+  transform: translateY(14px);
+}
+body.is-booting .home-hero .sticker-top { transform: translateY(14px) rotate(-8deg) scale(.9); }
+body.is-booting .home-hero .sticker-side { transform: translateY(14px) rotate(5deg) scale(.9); }
+body.is-booting .home-hero .star-sticker { transform: translateY(14px) rotate(12deg) scale(.8); }
+body.is-booting .intro-polaroid { transform: translateY(18px) rotate(7deg); }
 .home-hero { position: relative; display: flex; min-height: min(710px, calc(100svh - 92px)); flex-direction: column; align-items: center; justify-content: center; padding-top: 76px; padding-bottom: 80px; text-align: center; }
 .hero-label { margin: 0 0 18px; }
 .hero-name, .page-heading h1, .section-title-row h2, .talk-section h2, .detail-heading h1 {

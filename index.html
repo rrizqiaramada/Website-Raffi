@@ -11,14 +11,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600;700&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="is-booting">
   <div class="loader" id="loader" aria-label="Loading portfolio">
     <div class="loader-window">
       <div class="loader-title"><span class="window-dots"><i></i><i></i><i></i></span> RAFFI_OS / STARTUP</div>
-      <p class="loader-status" id="loaderStatus">Loading assets...</p>
-      <div class="progress-track"><span id="loaderProgress"></span></div>
+      <p class="loader-status" id="loaderStatus" aria-live="polite" aria-atomic="true">Booting workspace...</p>
+      <div class="progress-track" role="progressbar" aria-label="Portfolio loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="loaderProgress"></span></div>
       <span class="loader-percent" id="loaderPercent">0%</span>
     </div>
+    <button class="loader-skip" id="loaderSkip" type="button">Skip <span aria-hidden="true">→</span></button>
   </div>
 
   <header class="window-bar">
