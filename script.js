@@ -1,9 +1,3 @@
-/* ==========================================================================
-   DATA
-   Add a new project by pushing a new object into `projects`.
-   Everything else (cards, filters, modal) renders automatically.
-   ========================================================================== */
-
 const projects = [
   {
     title: "Marketing Part Timer — BINUS Bandung",
@@ -18,8 +12,7 @@ const projects = [
     process: "Contributed to campaign preparation, audience-facing communication, and event-related marketing activities.",
     role: "Marketing Part Timer",
     outcome: "Gained practical experience in teamwork, audience communication, and campus campaign execution.",
-    reflection: "This role strengthened my understanding of how communication and audience insight shape a message.",
-    link: "#"
+    reflection: "This role strengthened my understanding of how communication and audience insight shape a message."
   },
   {
     title: "Photographer — MotionPic Studio",
@@ -34,8 +27,7 @@ const projects = [
     process: "Prepared for shoots, worked with the team on visual direction, and selected images that best represented the moment.",
     role: "Photographer",
     outcome: "Built practical experience in visual storytelling, composition, and working within a creative team.",
-    reflection: "Photography taught me to pay closer attention to light, timing, and the details that make an image feel alive.",
-    link: "#"
+    reflection: "Photography taught me to pay closer attention to light, timing, and the details that make an image feel alive."
   },
   {
     title: "Creative Photography",
@@ -50,8 +42,7 @@ const projects = [
     process: "Shot over several months, mostly handheld, favoring available light over staged setups.",
     role: "Photographer",
     outcome: "A 20-image series shown informally to friends and used across this portfolio.",
-    reflection: "Photography keeps my observational instincts sharp — the same instinct I use in research.",
-    link: "#"
+    reflection: "Photography keeps my observational instincts sharp — the same instinct I use in research."
   },
   {
     title: "Campus & Marketing Project",
@@ -66,8 +57,7 @@ const projects = [
     process: "Worked with a small team to plan content pillars, shoot short-form video, and write captions in a more human voice.",
     role: "Creative Contributor",
     outcome: "A content series that ran across the campaign's social channels.",
-    reflection: "Marketing and psychology overlap more than I expected — both are about understanding an audience first.",
-    link: "#"
+    reflection: "Marketing and psychology overlap more than I expected — both are about understanding an audience first."
   },
   {
     title: "Academic Projects",
@@ -82,8 +72,7 @@ const projects = [
     process: "Applied frameworks like cognitive load theory and behavioral triggers to real prototype decisions.",
     role: "Student Designer",
     outcome: "Several prototypes and reflective write-ups submitted across two semesters.",
-    reflection: "Theory only becomes useful once you've tried to break it against a real design decision.",
-    link: "#"
+    reflection: "Theory only becomes useful once you've tried to break it against a real design decision."
   },
   {
     title: "Personal Experiments",
@@ -98,8 +87,7 @@ const projects = [
     process: "Short build cycles, usually a weekend each, followed by informal user testing with classmates.",
     role: "Designer & Developer",
     outcome: "A handful of working prototypes, some of which fed directly into coursework.",
-    reflection: "These experiments are where most of my actual learning happens.",
-    link: "#"
+    reflection: "These experiments are where most of my actual learning happens."
   }
 ];
 
@@ -153,334 +141,398 @@ const skills = [
 ];
 
 const filters = [
-  { key: "all", label: "All" },
+  { key: "all", label: "Everything" },
   { key: "marketing", label: "Marketing" },
   { key: "photography", label: "Photography" },
   { key: "creative", label: "Creative" },
-  { key: "academic", label: "Academic" }
+  { key: "academic", label: "Academic" },
+  { key: "technology", label: "Experiments" }
 ];
 
+const app = document.querySelector("#app");
+const nav = document.querySelector("#windowNav");
+const menuToggle = document.querySelector("#menuToggle");
+const email = "raffi.rizqiaramada@example.com";
 const PLACEHOLDER = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'>
-     <rect width='100%' height='100%' fill='#12121c'/>
-     <line x1='0' y1='0' x2='800' y2='500' stroke='#5b7cfa' stroke-opacity='0.15'/>
-     <line x1='800' y1='0' x2='0' y2='500' stroke='#9163f0' stroke-opacity='0.15'/>
-   </svg>`
+  "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='#f1eee8'/><path d='M0 400L250 180l150 130 130-100 270 240' fill='none' stroke='#d8d1c5' stroke-width='12'/></svg>"
 );
+const colors = ["yellow", "mint", "pink", "blue"];
+let activeFilter = "all";
+let navigationTimer;
+let activePhotoIndex = 0;
 
-/* ==========================================================================
-   HELPERS
-   ========================================================================== */
-const $ = (sel, ctx = document) => ctx.querySelector(sel);
-const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
-const onImgError = (img) => { img.onerror = null; img.src = PLACEHOLDER; };
-
-/* ==========================================================================
-   LOADER
-   ========================================================================== */
-window.addEventListener("load", () => {
-  setTimeout(() => $("#loader").classList.add("done"), 400);
-});
-
-/* ==========================================================================
-   FOOTER YEAR
-   ========================================================================== */
-$("#year").textContent = new Date().getFullYear();
-
-/* ==========================================================================
-   NAV: scroll state + active link + mobile menu
-   ========================================================================== */
-const nav = $("#nav");
-const navToggle = $("#navToggle");
-const navLinks = $("#navLinks");
-
-window.addEventListener("scroll", () => {
-  nav.classList.toggle("scrolled", window.scrollY > 40);
-});
-
-navToggle.addEventListener("click", () => {
-  const open = navLinks.classList.toggle("open");
-  navToggle.classList.toggle("open", open);
-  navToggle.setAttribute("aria-expanded", open);
-});
-$$("#navLinks a").forEach(a => a.addEventListener("click", () => {
-  navLinks.classList.remove("open");
-  navToggle.classList.remove("open");
-}));
-
-const navSections = $$("main > section, .hero").filter(s => s.id);
-const navObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      $$("#navLinks a").forEach(a => a.classList.toggle("active", a.dataset.nav === entry.target.id));
-    }
-  });
-}, { rootMargin: "-45% 0px -45% 0px" });
-navSections.forEach(s => navObserver.observe(s));
-
-/* ==========================================================================
-   CURSOR GLOW
-   ========================================================================== */
-const glow = $("#cursorGlow");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (!reduceMotion) {
-  window.addEventListener("pointermove", (e) => {
-    glow.classList.add("active");
-    glow.style.transform = `translate(${e.clientX}px, ${e.clientY + window.scrollY}px)`;
-  });
+function skillTags() {
+  return skills.map((skill, i) => `
+    <button class="skill-tag ${colors[i % colors.length]}" data-skill="${i}" aria-label="${skill.name}: ${skill.desc}">
+      ${skill.name}<span aria-hidden="true"> ↗</span>
+    </button>
+  `).join("");
 }
 
-/* ==========================================================================
-   SCROLL REVEAL (generic)
-   ========================================================================== */
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("in-view");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.15 });
-
-function observeReveal(el) { revealObserver.observe(el); }
-
-/* Hero entrance (runs once, independent of scroll) */
-$$(".reveal-text, .reveal-line span").forEach((el, i) => {
-  el.style.transitionDelay = `${0.15 + i * 0.08}s`;
-});
-requestAnimationFrame(() => {
-  $$(".hero .reveal-text").forEach(el => el.classList.add("in-view"));
-  $$(".reveal-line span").forEach(el => {
-    el.style.transform = "translateY(0)";
-  });
-});
-
-/* ==========================================================================
-   ABOUT — identity map
-   ========================================================================== */
-const identityMap = $("#identityMap");
-identityMap.innerHTML = identityCards.map(c => `
-  <div class="id-card">
-    <h4>${c.title}</h4>
-    <p>${c.desc}</p>
-  </div>
-`).join("");
-
-/* ==========================================================================
-   WORKS — filters + cards
-   ========================================================================== */
-const filterBar = $("#filterBar");
-const worksList = $("#worksList");
-let activeFilter = "all";
-
-filterBar.innerHTML = filters.map(f => `
-  <button class="filter-btn ${f.key === "all" ? "active" : ""}" data-filter="${f.key}">${f.label}</button>
-`).join("");
-
-function renderWorks() {
-  worksList.innerHTML = projects.map((p, i) => `
-    <article class="work-card" data-filter="${p.filter}" data-index="${i}">
-      <span class="work-num">${String(i + 1).padStart(2, "0")}</span>
-      <div class="work-main">
-        <span class="work-cat">${p.category}</span>
-        <h3>${p.title}</h3>
-        <p class="work-desc">${p.description}</p>
+function projectCard(project, index, featured = false) {
+  return `
+    <a class="folder-card ${featured ? "featured-card" : ""}" href="#/project/${index}" data-filter="${project.filter}">
+      <span class="folder-tab">#PROJECT ${String(index + 1).padStart(2, "0")}</span>
+      <div class="folder-image"><img src="${project.image}" alt="${project.title}" loading="lazy"></div>
+      <div class="folder-info">
+        <div><span class="eyebrow">${project.category} · ${project.year}</span><h3>${project.title}</h3></div>
+        <span class="folder-arrow" aria-hidden="true">↗</span>
       </div>
-      <div class="work-visual">
-        <img src="${p.image}" alt="${p.title}" loading="lazy">
-        <div class="work-meta">
-          <span class="work-year">${p.year}</span>
-          <span class="work-view">View Project →</span>
+      <p>${project.description}</p>
+    </a>
+  `;
+}
+
+function pageHeading(kicker, title, note = "") {
+  return `<div class="page-heading"><span class="eyebrow">${kicker}</span><h1>${title}</h1>${note ? `<p class="hand-note">${note}</p>` : ""}</div>`;
+}
+
+function photoCard(item, index, extraClass = "") {
+  return `
+    <button class="polaroid photo-button ${extraClass}" data-photo="${index}" aria-label="View ${item.title}">
+      <span class="tape" aria-hidden="true"></span>
+      <img src="${item.image}" alt="${item.title}" loading="lazy">
+      <span class="photo-caption">${item.title}<small>${item.category}</small></span>
+    </button>
+  `;
+}
+
+function homePage() {
+  return `
+    <section class="home-hero page-pad">
+      <span class="scribble sticker sticker-top">Curious by nature ✳</span>
+      <span class="scribble sticker sticker-side">B29 · Bandung</span>
+      <span class="shape-sticker star-sticker" aria-hidden="true">✳</span>
+      <p class="eyebrow hero-label">DIGITAL PSYCHOLOGY STUDENT · BINUS UNIVERSITY</p>
+      <h1 class="hero-name">MUHAMMAD RAFFI<br><span>RIZQIARAMADA</span></h1>
+      <p class="hero-tagline">I explore the space between <mark>human behavior</mark>,<br class="desktop-break"> technology, and digital experiences.</p>
+      <div class="hero-actions"><a class="ink-button" href="#/works">Explore my work <span>↗</span></a><a class="text-link" href="#/about">A little about me ↓</a></div>
+      <span class="hero-index mono">PORTFOLIO / 2026</span>
+    </section>
+
+    <section class="intro-section page-pad ruled-section">
+      <div class="section-topline"><span class="eyebrow">01 — A LITTLE INTRO</span><span class="mono">GET TO KNOW ME</span></div>
+      <div class="intro-grid">
+        <div class="intro-copy">
+          <span class="outline-label">what's up?</span>
+          <h2>PEOPLE FIRST.<br>ALWAYS CURIOUS.</h2>
+          <p>I'm a Digital Psychology student interested in how people think, behave, and respond to technology. My experience combines marketing, photography, research, and creative work.</p>
+          <p>I enjoy creating work that communicates clearly, feels relevant to its audience, and connects human behavior with digital experiences.</p>
+          <a class="text-link" href="#/about">Read my story <span>↗</span></a>
+        </div>
+        <div class="intro-visual">
+          ${photoCard(gallery[0], 0, "intro-polaroid")}
+          <div class="intro-photo-details">
+            <span class="scribble photo-note">looking a little closer ↗</span>
+            <div class="note-card yellow-note intro-focus">
+              <span class="mono">CURRENT FOCUS</span>
+              <strong>Digital Psychology</strong>
+              <small>BINUS University · B29</small>
+            </div>
+          </div>
         </div>
       </div>
+      <div class="skill-cloud">${skillTags()}</div>
+      <p class="skill-description" id="skillDescription" aria-live="polite">Tap a tag to see what I bring to it.</p>
+    </section>
+
+    <section class="featured-section page-pad">
+      <div class="section-topline"><span class="eyebrow">02 — SELECTED EXPERIENCE</span><span class="mono">A FEW THINGS I'VE DONE</span></div>
+      <div class="section-title-row"><h2>FEATURED<br>WORKS<span class="title-period">.</span></h2><a class="text-link" href="#/works">All works <span>↗</span></a></div>
+      <div class="featured-grid">${projects.slice(0, 3).map((project, i) => projectCard(project, i, true)).join("")}</div>
+    </section>
+
+    ${contactCta()}
+  `;
+}
+
+function contactCta() {
+  return `
+    <section class="talk-section page-pad ruled-section">
+      <span class="eyebrow">HAVE A GOOD ONE IN MIND?</span>
+      <span class="smiley" aria-hidden="true">☺</span>
+      <h2>LET'S TALK<span class="title-period">.</span></h2>
+      <p class="hand-note">I'd love to hear what you're thinking.</p>
+      <a class="ink-button" href="#/contact">Say hello <span>↗</span></a>
+    </section>
+  `;
+}
+
+function aboutPage() {
+  return `
+    <section class="subpage page-pad">
+      ${pageHeading("A BIT MORE ABOUT ME", "ABOUT", "Still learning, always paying attention.")}
+      <div class="about-story ruled-section">
+        <div class="story-aside"><span class="outline-label">the short version</span>${photoCard(gallery[2], 2, "story-photo")}<span class="scribble">a student of people<br>& little details</span></div>
+        <div class="story-main">
+          <h2>HUMAN BEHAVIOR<br>MEETS THE DIGITAL WORLD.</h2>
+          <p>I'm a Digital Psychology student interested in how people think, behave, and respond to technology. My experience combines marketing, photography, research, and creative work.</p>
+          <p>I enjoy creating work that communicates clearly, feels relevant to its audience, and connects human behavior with digital experiences.</p>
+          <div class="note-card yellow-note"><span class="mono">CURRENT CHAPTER</span><h3>BINUS University</h3><p>Digital Psychology · 2025–present</p></div>
+          <div class="about-interests"><h3>What I'm drawn to</h3><p>Marketing, photography, digital psychology, visual communication, and creative projects.</p></div>
+        </div>
+      </div>
+      <div class="about-columns">
+        <div><span class="eyebrow">HOW I THINK</span><h2>OBSERVE.<br>UNDERSTAND.<br>MAKE SOMETHING.</h2></div>
+        <div class="think-list">${thinkStages.map((stage, i) => `<article class="think-item"><span class="mono">0${i + 1}</span><div><h3>${stage.name}</h3><p>${stage.desc}</p></div></article>`).join("")}</div>
+      </div>
+      <aside class="curious-note ruled-section"><span class="eyebrow">A THOUGHT I KEEP COMING BACK TO</span><p>Every interface is designed for someone. I'm interested in understanding who that someone is.</p></aside>
+      <div class="timeline-section ruled-section">
+        <span class="eyebrow">A FEW MILESTONES</span><h2>THE JOURNEY SO FAR</h2>
+        <div class="timeline">${timelineData.map((item, i) => `<article class="timeline-item ${colors[(i + 1) % colors.length]}"><span class="mono">${item.year}</span><h3>${item.title}</h3><p>${item.desc}</p></article>`).join("")}</div>
+      </div>
+      <div class="identity-section">
+        <span class="eyebrow">THE QUESTIONS THAT KEEP ME CURIOUS</span><h2>MY INTERESTS, IN A NUTSHELL</h2>
+        <div class="identity-grid">${identityCards.map((item, i) => `<article class="identity-card ${colors[i % colors.length]}"><span class="mono">0${i + 1}</span><h3>${item.title}</h3><p>${item.desc}</p></article>`).join("")}</div>
+      </div>
+      <div class="skills-section"><span class="eyebrow">A TOOLKIT IN PROGRESS</span><h2>THINGS I CAN DO</h2><div class="skill-cloud">${skillTags()}</div><p class="skill-description" id="skillDescription" aria-live="polite">Tap a tag to see what I bring to it.</p></div>
+    </section>
+  `;
+}
+
+function worksPage() {
+  return `
+    <section class="subpage page-pad works-page">
+      ${pageHeading("NOT JUST A JOB TITLE", "WORKS", "Experiences, experiments, and things that taught me something.")}
+      <div class="filter-row" role="group" aria-label="Filter work">
+        ${filters.map((filter, i) => `<button class="filter-pill ${i === 0 ? "active" : ""}" data-filter-button="${filter.key}">${filter.label}</button>`).join("")}
+      </div>
+      <div class="works-grid" id="worksGrid">${projects.map((project, i) => projectCard(project, i)).join("")}</div>
+    </section>
+  `;
+}
+
+function detailPage(index) {
+  const project = projects[index];
+  if (!project) return notFoundPage();
+  return `
+    <article class="subpage page-pad detail-page">
+      <a class="back-link" href="#/works">← Back to works</a>
+      <div class="detail-heading"><span class="eyebrow">${project.category} · ${project.year}</span><h1>${project.title}</h1><p>${project.description}</p></div>
+      <div class="detail-meta">
+        <div class="note-card yellow-note"><span class="mono">ROLE</span><p>${project.role}</p></div>
+        <div class="note-card mint-note"><span class="mono">TIMELINE</span><p>${project.year}</p></div>
+        <div class="note-card pink-note"><span class="mono">TOOLS & TOPICS</span><p>${project.tools.join(" · ")}</p></div>
+      </div>
+      <figure class="detail-visual"><img src="${project.image}" alt="${project.title}"></figure>
+      <div class="detail-story">
+        <div><span class="eyebrow">THE BACKGROUND</span><h2>A LITTLE CONTEXT</h2><p>${project.overview}</p></div>
+        <div><span class="eyebrow">THE CHALLENGE</span><h2>WHAT NEEDED ATTENTION</h2><p>${project.problem}</p></div>
+        <div><span class="eyebrow">THE PROCESS</span><h2>HOW I APPROACHED IT</h2><p>${project.process}</p></div>
+        <div><span class="eyebrow">MY PART</span><h2>ROLE & CONTRIBUTION</h2><p>${project.role}</p></div>
+      </div>
+      <section class="results-section ruled-section"><span class="eyebrow">THE RESULTS</span><h2>WHAT I TOOK AWAY</h2><div class="result-cards"><div class="result-card mint-note"><span class="mono">OUTCOME</span><p>${project.outcome}</p></div><div class="result-card blue-note"><span class="mono">REFLECTION</span><p>${project.reflection}</p></div></div></section>
+      <div class="detail-tools"><span class="eyebrow">TOOLS & TOPICS</span><div class="skill-cloud">${project.tools.map((tool, i) => `<span class="skill-tag ${colors[i % colors.length]}">${tool}</span>`).join("")}</div></div>
+      <a class="next-project ink-button" href="#/project/${(index + 1) % projects.length}">Next project <span>↗</span></a>
     </article>
-  `).join("");
+  `;
+}
 
-  $$(".work-visual img", worksList).forEach(img => img.addEventListener("error", () => onImgError(img)));
+function playgroundPage() {
+  return `
+    <section class="subpage page-pad playground-page">
+      ${pageHeading("OFF THE CLOCK", "JUST FOR FUN", "A collection of personal works, creative experiments, and visual explorations beyond any particular boundaries.")}
+      <div class="playground-board">
+        ${gallery.map((item, i) => photoCard(item, i, `tilt-${i % 4}`)).join("")}
+        <div class="board-note yellow-note"><span class="scribble">little moments<br>worth keeping ✳</span></div>
+        ${projects.slice(2, 4).map((project, i) => `<a class="playground-cutout tilt-${i + 1}" href="#/project/${i + 2}"><img src="${project.image}" alt="${project.title}" loading="lazy"><span>${project.title} ↗</span></a>`).join("")}
+      </div>
+    </section>
+  `;
+}
 
-  $$(".work-card", worksList).forEach(card => {
-    card.addEventListener("click", () => openProject(Number(card.dataset.index)));
-    card.addEventListener("pointermove", (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+function contactPage() {
+  return `
+    <section class="subpage page-pad contact-page">
+      ${pageHeading("GOOD THINGS START WITH A HELLO", "CONTACT")}
+      <div class="contact-collage">
+        ${photoCard(gallery[1], 1, "contact-photo contact-left")}
+        <div class="contact-card ruled-section">
+          <span class="outline-label">drop me a line</span><h2>LET'S MAKE<br>GOOD THINGS.</h2>
+          <p>Whether it's a digital experience, research idea, creative project, or simply a conversation about psychology and technology.</p>
+          <a class="email-address" href="mailto:${email}">${email}</a>
+          <button class="copy-email" data-copy-email>Copy email <span>↗</span></button>
+          <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+            <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+        ${photoCard(gallery[4], 4, "contact-photo contact-right")}
+      </div>
+    </section>
+  `;
+}
+
+function notFoundPage() {
+  return `<section class="subpage page-pad not-found">${pageHeading("THAT PAGE IS A LITTLE LOST", "OOPS!") }<a class="ink-button" href="#/home">Back home <span>↗</span></a></section>`;
+}
+
+function parseRoute() {
+  const parts = window.location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  return { page: parts[0] || "home", id: parts[1] };
+}
+
+function navigate() {
+  const { page, id } = parseRoute();
+  const renderers = {
+    home: homePage,
+    about: aboutPage,
+    works: worksPage,
+    playground: playgroundPage,
+    contact: contactPage
+  };
+  app.classList.add("page-leaving");
+  window.clearTimeout(navigationTimer);
+  navigationTimer = window.setTimeout(() => {
+    app.innerHTML = page === "project" ? detailPage(Number(id)) : (renderers[page] || notFoundPage)();
+    app.classList.remove("page-leaving");
+    app.classList.add("page-entering");
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    updateNavigation(page);
+    bindPageInteractions();
+    window.setTimeout(() => app.classList.remove("page-entering"), 450);
+  }, 140);
+}
+
+function updateNavigation(page) {
+  document.querySelectorAll("[data-route]").forEach(link => {
+    const active = link.dataset.route === page;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  nav.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.innerHTML = "MENU <span>＋</span>";
+}
+
+function bindPageInteractions() {
+  app.querySelectorAll("img").forEach(img => {
+    img.addEventListener("error", () => { img.src = PLACEHOLDER; }, { once: true });
+  });
+
+  app.querySelectorAll("[data-filter-button]").forEach(button => {
+    button.addEventListener("click", () => {
+      activeFilter = button.dataset.filterButton;
+      app.querySelectorAll("[data-filter-button]").forEach(item => item.classList.toggle("active", item === button));
+      app.querySelectorAll(".folder-card").forEach(card => {
+        card.hidden = activeFilter !== "all" && card.dataset.filter !== activeFilter;
+      });
     });
   });
 
-  applyFilter();
-}
-
-function applyFilter() {
-  $$(".work-card", worksList).forEach(card => {
-    const match = activeFilter === "all" || card.dataset.filter === activeFilter;
-    card.classList.toggle("hidden", !match);
+  app.querySelectorAll("[data-skill]").forEach(button => {
+    button.addEventListener("click", () => {
+      const description = app.querySelector("#skillDescription");
+      if (description) description.textContent = skills[Number(button.dataset.skill)].desc;
+      button.classList.toggle("selected");
+    });
   });
+
+  app.querySelectorAll("[data-photo]").forEach(button => {
+    button.addEventListener("click", () => openPhoto(Number(button.dataset.photo)));
+  });
+
+  const copyButton = app.querySelector("[data-copy-email]");
+  if (copyButton) {
+    copyButton.addEventListener("click", async () => {
+      const feedback = app.querySelector("#copyFeedback");
+      try {
+        await navigator.clipboard.writeText(email);
+        feedback.textContent = "Copied — talk soon!";
+      } catch {
+        feedback.textContent = "Copy unavailable here — select the email above to copy it.";
+      }
+    });
+  }
 }
 
-filterBar.addEventListener("click", (e) => {
-  const btn = e.target.closest(".filter-btn");
-  if (!btn) return;
-  activeFilter = btn.dataset.filter;
-  $$(".filter-btn", filterBar).forEach(b => b.classList.toggle("active", b === btn));
-  applyFilter();
-});
-
-renderWorks();
-
-/* ==========================================================================
-   PROJECT DETAIL MODAL
-   ========================================================================== */
-const modal = $("#projectModal");
-const modalContent = $("#modalContent");
-
-function openProject(index) {
-  const p = projects[index];
-  modalContent.innerHTML = `
-    <h2>${p.title}</h2>
-    <div class="modal-tags"><span>${p.category}</span><span>${p.year}</span></div>
-    <div class="modal-visual"><img src="${p.image}" alt="${p.title}"></div>
-    <div class="modal-section"><h4>Overview</h4><p>${p.overview}</p></div>
-    <div class="modal-section"><h4>Problem</h4><p>${p.problem}</p></div>
-    <div class="modal-section"><h4>Process</h4><p>${p.process}</p></div>
-    <div class="modal-section"><h4>My Role</h4><p>${p.role}</p></div>
-    <div class="modal-section"><h4>Tools</h4><div class="modal-tools">${p.tools.map(t => `<span>${t}</span>`).join("")}</div></div>
-    <div class="modal-section"><h4>Outcome</h4><p>${p.outcome}</p></div>
-    <div class="modal-section"><h4>Reflection</h4><p>${p.reflection}</p></div>
-  `;
-  $(".modal-visual img", modalContent).addEventListener("error", (e) => onImgError(e.target));
-  modal.classList.add("open");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
+function openPhoto(index) {
+  if (!gallery[index]) return;
+  activePhotoIndex = index;
+  const lightbox = document.createElement("div");
+  lightbox.className = "lightbox";
+  lightbox.setAttribute("role", "dialog");
+  lightbox.setAttribute("aria-modal", "true");
+  lightbox.innerHTML = `<button class="lightbox-close" aria-label="Close image">×</button><img class="lightbox-image"><p class="lightbox-caption"></p>`;
+  document.body.append(lightbox);
+  document.body.classList.add("lightbox-open");
+  const image = lightbox.querySelector(".lightbox-image");
+  const caption = lightbox.querySelector(".lightbox-caption");
+  const updatePhoto = () => {
+    const item = gallery[activePhotoIndex];
+    image.src = item.image;
+    image.alt = item.title;
+    image.onerror = () => { image.onerror = null; image.src = PLACEHOLDER; };
+    caption.textContent = `${item.title} · ${item.category}, ${item.year}`;
+    lightbox.setAttribute("aria-label", item.title);
+  };
+  updatePhoto();
+  lightbox.querySelector("button").focus();
+  const close = () => {
+    lightbox.remove();
+    document.body.classList.remove("lightbox-open");
+    document.removeEventListener("keydown", onKeyDown);
+  };
+  const onKeyDown = event => {
+    if (event.key === "Escape") close();
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      activePhotoIndex = (activePhotoIndex + (event.key === "ArrowRight" ? 1 : -1) + gallery.length) % gallery.length;
+      updatePhoto();
+    }
+  };
+  lightbox.addEventListener("click", event => { if (event.target === lightbox || event.target.closest(".lightbox-close")) close(); });
+  document.addEventListener("keydown", onKeyDown);
 }
 
-function closeProject() {
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
+menuToggle.addEventListener("click", () => {
+  const isOpen = nav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.innerHTML = isOpen ? "CLOSE <span>×</span>" : "MENU <span>＋</span>";
+});
+
+nav.addEventListener("click", event => {
+  if (event.target.closest("a")) {
+    nav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.innerHTML = "MENU <span>＋</span>";
+  }
+});
+
+window.addEventListener("hashchange", navigate);
+document.querySelector("#year").textContent = new Date().getFullYear();
+
+function boot() {
+  const loader = document.querySelector("#loader");
+  if (sessionStorage.getItem("portfolio-booted") === "yes" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    loader.remove();
+    navigate();
+    return;
+  }
+  sessionStorage.setItem("portfolio-booted", "yes");
+  const progress = document.querySelector("#loaderProgress");
+  const percent = document.querySelector("#loaderPercent");
+  const status = document.querySelector("#loaderStatus");
+  const start = performance.now();
+  const duration = 1550;
+  const tick = now => {
+    const amount = Math.min((now - start) / duration, 1);
+    const value = Math.round(amount * 100);
+    progress.style.width = `${value}%`;
+    percent.textContent = `${value}%`;
+    status.textContent = value < 36 ? "Loading assets..." : value < 76 ? "Sticking polaroids..." : "Ready.";
+    if (amount < 1) requestAnimationFrame(tick);
+    else {
+      window.setTimeout(() => {
+        loader.classList.add("loader-done");
+        navigate();
+        window.setTimeout(() => loader.remove(), 650);
+      }, 120);
+    }
+  };
+  requestAnimationFrame(tick);
 }
 
-$("#modalClose").addEventListener("click", closeProject);
-$("#modalBackdrop").addEventListener("click", closeProject);
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && modal.classList.contains("open")) closeProject();
-});
-
-/* ==========================================================================
-   HOW I THINK
-   ========================================================================== */
-const thinkFlow = $("#thinkFlow");
-thinkFlow.innerHTML = thinkStages.map((s, i) => `
-  <div class="think-stage ${i === 0 ? "active" : ""}" data-index="${i}">
-    <h3>${s.name}</h3>
-    <p>${s.desc}</p>
-  </div>
-`).join("");
-
-thinkFlow.addEventListener("click", (e) => {
-  const stage = e.target.closest(".think-stage");
-  if (!stage) return;
-  $$(".think-stage", thinkFlow).forEach(s => s.classList.toggle("active", s === stage));
-});
-thinkFlow.addEventListener("pointerover", (e) => {
-  const stage = e.target.closest(".think-stage");
-  if (!stage) return;
-  $$(".think-stage", thinkFlow).forEach(s => s.classList.toggle("active", s === stage));
-});
-
-/* ==========================================================================
-   JOURNEY / TIMELINE
-   ========================================================================== */
-const timeline = $("#timeline");
-timeline.innerHTML = timelineData.map(t => `
-  <div class="timeline-item">
-    <span class="timeline-year">${t.year}</span>
-    <h4>${t.title}</h4>
-    <p>${t.desc}</p>
-  </div>
-`).join("");
-$$(".timeline-item", timeline).forEach(observeReveal);
-
-/* ==========================================================================
-   CREATIVE CORNER — masonry + lightbox
-   ========================================================================== */
-const masonry = $("#masonry");
-masonry.innerHTML = gallery.map((g, i) => `
-  <figure class="masonry-item" data-index="${i}">
-    <img src="${g.image}" alt="${g.title}" loading="lazy">
-    <figcaption class="masonry-caption">
-      <strong>${g.title}</strong>
-      <span>${g.category} — ${g.year}</span>
-    </figcaption>
-  </figure>
-`).join("");
-$$(".masonry-item img", masonry).forEach(img => img.addEventListener("error", () => onImgError(img)));
-
-const lightbox = $("#lightbox");
-const lightboxImg = $("#lightboxImg");
-const lightboxCaption = $("#lightboxCaption");
-let lightboxIndex = 0;
-
-function openLightbox(i) {
-  lightboxIndex = i;
-  updateLightbox();
-  lightbox.classList.add("open");
-  lightbox.setAttribute("aria-hidden", "false");
-}
-function updateLightbox() {
-  const g = gallery[lightboxIndex];
-  lightboxImg.src = g.image;
-  lightboxImg.alt = g.title;
-  lightboxImg.onerror = () => onImgError(lightboxImg);
-  lightboxCaption.textContent = `${g.title} — ${g.category}, ${g.year}`;
-}
-function closeLightbox() {
-  lightbox.classList.remove("open");
-  lightbox.setAttribute("aria-hidden", "true");
-}
-function nextLightbox() { lightboxIndex = (lightboxIndex + 1) % gallery.length; updateLightbox(); }
-function prevLightbox() { lightboxIndex = (lightboxIndex - 1 + gallery.length) % gallery.length; updateLightbox(); }
-
-masonry.addEventListener("click", (e) => {
-  const item = e.target.closest(".masonry-item");
-  if (!item) return;
-  openLightbox(Number(item.dataset.index));
-});
-$("#lightboxClose").addEventListener("click", closeLightbox);
-$("#lightboxNext").addEventListener("click", nextLightbox);
-$("#lightboxPrev").addEventListener("click", prevLightbox);
-
-document.addEventListener("keydown", (e) => {
-  if (!lightbox.classList.contains("open")) return;
-  if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowRight") nextLightbox();
-  if (e.key === "ArrowLeft") prevLightbox();
-});
-
-/* ==========================================================================
-   CURIOUS / HIDDEN MESSAGE
-   ========================================================================== */
-$("#curiousTrigger").addEventListener("click", () => {
-  const msg = $("#curiousMessage");
-  msg.hidden = !msg.hidden;
-});
-
-/* ==========================================================================
-   SKILLS CONSTELLATION
-   ========================================================================== */
-const constellation = $("#constellation");
-const skillDesc = $("#skillDesc");
-constellation.innerHTML = skills.map(s => `<span class="skill-tag" data-desc="${s.desc}">${s.name}</span>`).join("");
-
-constellation.addEventListener("pointerover", (e) => {
-  const tag = e.target.closest(".skill-tag");
-  if (!tag) return;
-  skillDesc.textContent = tag.dataset.desc;
-});
-constellation.addEventListener("pointerleave", () => {
-  skillDesc.textContent = "Hover a skill to learn more.";
-});
-
-/* ==========================================================================
-   REVEAL OBSERVER — attach to all reveal-up elements added after load
-   ========================================================================== */
-$$(".reveal-up").forEach(observeReveal);
+boot();
