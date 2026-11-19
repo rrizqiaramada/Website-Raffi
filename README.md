@@ -15,6 +15,10 @@ The site uses hash-based client-side routes, so it works on static hosting:
 - `#/playground` — creative photography
 - `#/contact` — contact details and social links
 
+The Home page includes the auto-playing Psychology × Computer Science
+Mind Compiler window. Its canvas animation and playback controls are isolated
+in `mind-compiler.js`; it runs only while visible and can be manually paused.
+
 The boot animation appears once per browser session, with a timed progress
 sequence and a skippable curtain reveal. To replay it on every refresh while
 testing, set `previewEveryRefresh` to `true` in `script.js`. Gallery images open
@@ -26,6 +30,7 @@ in a lightbox; Escape closes it, and the arrow keys move between photos.
 index.html
 style.css
 script.js
+mind-compiler.js  → Home-page synapse-to-circuit animation
 assets/
   images/
     projects/     → project visuals (1.jpeg ... 6.jpeg)
@@ -43,6 +48,8 @@ assets/
 - **Contact details and social links** — update `email` and the social URLs in
   `script.js`.
 - **Name, navigation, and footer** — update the shared shell in `index.html`.
+- **Mind Compiler animation** — update chapter copy in `mind-compiler.js` and
+  component presentation in the `mind-compiler` styles in `style.css`.
 
 The layout adapts to mobile, tablet, and desktop sizes and respects
 `prefers-reduced-motion`.

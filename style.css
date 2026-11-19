@@ -205,6 +205,54 @@ mark { padding: 0 4px; color: var(--ink); background: linear-gradient(transparen
 .blue { background: var(--blue); }
 .skill-description { min-height: 20px; margin: 12px 0 0; color: var(--muted); font: 11px var(--mono); }
 
+/* Psychology × computer science window */
+.mind-compiler { padding-top: 40px; padding-bottom: 64px; scroll-margin-top: 72px; }
+.mind-window { overflow: hidden; border: 1.5px solid var(--ink); background: #fffefa; box-shadow: 4px 5px 0 var(--ink); }
+.mind-titlebar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 14px; min-height: 56px; padding: 8px 13px; border-bottom: 1px solid var(--ink); }
+.mind-app-title { display: flex; min-width: 0; align-items: center; gap: 10px; font: 10px/1.5 var(--mono); }
+.mind-app-icon { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border: 1px solid var(--ink); background: var(--yellow); font-weight: 500; }
+.mind-title-sub { color: var(--muted); }
+.mind-live { font: 9px var(--mono); white-space: nowrap; }
+.mind-live i { margin-right: 4px; color: #438d54; font-size: 11px; font-style: normal; }
+.mind-toggle { border: 1px solid var(--ink); padding: 7px 10px; background: var(--paper); font: 9px var(--mono); cursor: pointer; transition: background .2s, transform .2s; }
+.mind-toggle:hover { transform: translateY(-1px); background: var(--yellow); }
+.mind-toggle span { margin-left: 7px; font-size: 8px; }
+.mind-panels { display: grid; grid-template-columns: 1fr 1fr; }
+.mind-visual-panel, .mind-terminal { min-width: 0; padding: 17px; }
+.mind-visual-panel { border-right: 1px solid var(--ink); }
+.mind-panel-heading, .mind-terminal-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 22px; font: 9px var(--mono); letter-spacing: .04em; }
+.mind-panel-heading > :last-child, .mind-terminal-heading > :last-child { color: var(--muted); text-align: right; }
+.mind-canvas-frame { height: 256px; margin-top: 9px; overflow: hidden; border: 1px solid var(--ink); background-color: var(--paper); background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 26px, rgba(47, 60, 53, .07) 27px); }
+.mind-canvas-frame canvas { display: block; width: 100%; height: 100%; }
+.mind-visual-caption { margin-top: 10px; font: 8px var(--mono); letter-spacing: .03em; }
+.mind-caption-dot { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: var(--mint); vertical-align: 1px; }
+.mind-caption-arrow { margin: 0 5px; }
+.mind-terminal { display: flex; flex-direction: column; }
+.mind-terminal-heading { padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+.mind-thought { display: flex; min-height: 63px; align-items: center; margin: 8px 0 12px; color: #3d3a36; font: 22px/1.1 var(--hand); }
+.mind-code-card { border: 1px solid var(--ink); background: var(--paper); }
+.mind-code-heading { display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--line); color: var(--muted); font: 8px var(--mono); }
+.mind-code-block { display: block; height: 178px; overflow: hidden; margin: 0; padding: 12px 10px; color: var(--ink); font: 10px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.mind-code-block code { font: inherit; }
+.mind-caret { display: inline-block; width: 6px; height: 12px; margin-left: 2px; background: var(--ink); vertical-align: -2px; animation: mindBlink .8s steps(2, start) infinite; }
+.mind-compiler:not(.is-playing) .mind-caret { animation-play-state: paused; }
+@keyframes mindBlink { to { visibility: hidden; } }
+.mind-output-row { display: flex; min-height: 43px; align-items: center; margin-top: 8px; }
+.mind-output { display: inline-flex; min-height: 29px; align-items: center; border: 1px solid var(--ink); padding: 5px 9px; font: 9px var(--mono); animation: mindOutputIn .3s var(--ease) both; }
+.mind-output[hidden] { display: none; }
+.mind-output-mint { background: var(--mint); }
+.mind-output-yellow { background: var(--yellow); }
+.mind-output-blue { background: var(--blue); }
+@keyframes mindOutputIn { from { opacity: 0; transform: translateY(5px) rotate(-1deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+.mind-control-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .65fr); align-items: center; gap: 20px; min-height: 66px; padding: 12px 15px; border-top: 1px solid var(--ink); }
+.mind-chapter-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+.mind-chapter-tabs button { border: 1px solid var(--ink); padding: 8px 10px; background: var(--paper); font: 8px var(--mono); cursor: pointer; transition: transform .18s, background .18s; }
+.mind-chapter-tabs button:hover { transform: translateY(-2px); }
+.mind-chapter-tabs button[aria-selected="true"] { background: var(--yellow); box-shadow: 2px 2px 0 var(--ink); }
+.mind-progress-track { height: 7px; overflow: hidden; border: 1px solid var(--ink); padding: 1px; }
+.mind-progress-track span { display: block; width: 0; height: 100%; background: var(--mint); transition: width .08s linear; }
+.mind-progress-label { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; color: var(--muted); font: 8px var(--mono); }
+
 .featured-section { padding-top: 75px; }
 .section-title-row { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 44px 0 29px; }
 .section-title-row h2 { font-size: clamp(54px, 9vw, 96px); }
@@ -374,6 +422,12 @@ mark { padding: 0 4px; color: var(--ink); background: linear-gradient(transparen
   .sticker-side { right: 2%; }
   .star-sticker { right: 8%; }
   .intro-grid { gap: 30px; padding-inline: 0; }
+  .mind-panels { grid-template-columns: 1fr; }
+  .mind-visual-panel { border-right: 0; border-bottom: 1px solid var(--ink); }
+  .mind-canvas-frame { height: 270px; }
+  .mind-code-block { height: 184px; }
+  .mind-control-bar { grid-template-columns: 1fr; gap: 12px; }
+  .mind-progress-wrap { max-width: 360px; }
   .about-story { gap: 35px; }
   .contact-collage { grid-template-columns: minmax(90px, .7fr) minmax(260px, 1.5fr) minmax(90px, .7fr); gap: 12px; padding-inline: 0; }
   .contact-photo { padding: 8px 8px 0; }
@@ -402,6 +456,20 @@ mark { padding: 0 4px; color: var(--ink); background: linear-gradient(transparen
   .intro-visual { min-height: 0; }
   .polaroid { width: 205px; }
   .intro-photo-details { width: min(100%, 350px); }
+  .mind-compiler { padding-top: 24px; padding-bottom: 45px; }
+  .mind-titlebar { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; padding: 9px; }
+  .mind-app-title { grid-column: 1 / -1; align-items: flex-start; font-size: 9px; }
+  .mind-title-sub { display: block; }
+  .mind-live { grid-column: 1; grid-row: 2; font-size: 8px; }
+  .mind-toggle { grid-column: 2; grid-row: 2; }
+  .mind-visual-panel, .mind-terminal { padding: 12px; }
+  .mind-panel-heading, .mind-terminal-heading { font-size: 8px; }
+  .mind-canvas-frame { height: 225px; }
+  .mind-thought { min-height: 58px; font-size: 20px; }
+  .mind-code-block { height: 220px; padding: 10px 8px; font-size: 9px; }
+  .mind-control-bar { padding: 12px; }
+  .mind-chapter-tabs { gap: 6px; }
+  .mind-chapter-tabs button { padding: 8px; font-size: 7px; }
   .section-title-row { align-items: end; margin: 35px 0 26px; }
   .section-title-row h2 { font-size: 55px; }
   .section-title-row .text-link { max-width: 95px; line-height: 1.5; }

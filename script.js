@@ -197,6 +197,56 @@ function photoCard(item, index, extraClass = "") {
   `;
 }
 
+function mindCompilerWindow() {
+  return `
+    <section class="mind-compiler page-pad" data-mind-compiler aria-label="Psychology meets computer science">
+      <div class="mind-window">
+        <header class="mind-titlebar">
+          <div class="mind-app-title">
+            <span class="mind-app-icon" aria-hidden="true">MC</span>
+            <span>MIND_COMPILER.app <span class="mind-title-sub">— Psychology × Computer Science</span></span>
+          </div>
+          <span class="mind-live"><i aria-hidden="true">●</i> LIVE LOOP</span>
+          <button class="mind-toggle" type="button" data-mind-toggle aria-pressed="false" aria-label="Play animation">Play <span aria-hidden="true">▶</span></button>
+        </header>
+
+        <div class="mind-panels">
+          <section class="mind-visual-panel" aria-label="Synapse to circuit animation">
+            <div class="mind-panel-heading"><span>01 / SIGNAL MAP</span><span data-mind-phase>ORGANIC SIGNAL</span></div>
+            <div class="mind-canvas-frame">
+              <canvas data-mind-canvas role="img" aria-label="Animated diagram of thought becoming a circuit"></canvas>
+            </div>
+            <div class="mind-visual-caption"><span class="mind-caption-dot"></span> HUMAN SIGNAL <span class="mind-caption-arrow">→</span> COMPUTABLE SYSTEM
+            </div>
+          </section>
+
+          <section class="mind-terminal" aria-label="Thought compiled into pseudocode">
+            <div class="mind-terminal-heading"><span>02 / THOUGHT → LOGIC</span><span data-mind-index>01 / 03</span></div>
+            <p class="mind-thought" data-mind-note></p>
+            <div class="mind-code-card">
+              <div class="mind-code-heading"><span>JS / PSEUDOCODE</span><span>LIVE TYPE</span></div>
+              <pre class="mind-code-block"><code data-mind-code></code><span class="mind-caret" aria-hidden="true"></span></pre>
+            </div>
+            <div class="mind-output-row"><span class="mind-output" data-mind-output hidden></span></div>
+          </section>
+        </div>
+
+        <footer class="mind-control-bar">
+          <div class="mind-chapter-tabs" role="tablist" aria-label="Choose an animation chapter">
+            <button type="button" role="tab" data-mind-tab="0" aria-selected="true" tabindex="0">01. EMPATHY</button>
+            <button type="button" role="tab" data-mind-tab="1" aria-selected="false" tabindex="-1">02. PERCEPTION</button>
+            <button type="button" role="tab" data-mind-tab="2" aria-selected="false" tabindex="-1">03. CURIOSITY</button>
+          </div>
+          <div class="mind-progress-wrap">
+            <div class="mind-progress-track" aria-hidden="true"><span data-mind-progress></span></div>
+            <div class="mind-progress-label"><span>CHAPTER PROGRESS</span><span data-mind-progress-label>01 / 03 · 0%</span></div>
+          </div>
+        </footer>
+      </div>
+    </section>
+  `;
+}
+
 function homePage() {
   return `
     <section class="home-hero page-pad">
@@ -209,6 +259,8 @@ function homePage() {
       <div class="hero-actions"><a class="ink-button" href="#/works">Explore my work <span>↗</span></a><a class="text-link" href="#/about">A little about me ↓</a></div>
       <span class="hero-index mono">PORTFOLIO / 2026</span>
     </section>
+
+    ${mindCompilerWindow()}
 
     <section class="intro-section page-pad ruled-section">
       <div class="section-topline"><span class="eyebrow">01 — A LITTLE INTRO</span><span class="mono">GET TO KNOW ME</span></div>
@@ -386,6 +438,7 @@ function navigate() {
   app.classList.add("page-leaving");
   window.clearTimeout(navigationTimer);
   navigationTimer = window.setTimeout(() => {
+    if (window.destroyMindCompiler) window.destroyMindCompiler();
     app.innerHTML = page === "project" ? detailPage(Number(id)) : (renderers[page] || notFoundPage)();
     app.classList.remove("page-leaving");
     app.classList.add("page-entering");
@@ -409,6 +462,9 @@ function updateNavigation(page) {
 }
 
 function bindPageInteractions() {
+  const mindCompiler = app.querySelector("[data-mind-compiler]");
+  if (mindCompiler && window.initMindCompiler) window.initMindCompiler(mindCompiler);
+
   app.querySelectorAll("img").forEach(img => {
     img.addEventListener("error", () => { img.src = PLACEHOLDER; }, { once: true });
   });
