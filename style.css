@@ -222,8 +222,11 @@ mark { padding: 0 4px; color: var(--ink); background: linear-gradient(transparen
 .mind-visual-panel { border-right: 1px solid var(--ink); }
 .mind-panel-heading, .mind-terminal-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 22px; font: 9px var(--mono); letter-spacing: .04em; }
 .mind-panel-heading > :last-child, .mind-terminal-heading > :last-child { color: var(--muted); text-align: right; }
-.mind-canvas-frame { height: 256px; margin-top: 9px; overflow: hidden; border: 1px solid var(--ink); background-color: var(--paper); background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 26px, rgba(47, 60, 53, .07) 27px); }
+.mind-canvas-frame { position: relative; height: 256px; margin-top: 9px; overflow: hidden; border: 1px solid var(--ink); background-color: var(--paper); background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 26px, rgba(47, 60, 53, .07) 27px); }
 .mind-canvas-frame canvas { display: block; width: 100%; height: 100%; }
+.mind-canvas-frame > canvas[data-mind-canvas], .mind-canvas-transition { position: absolute; inset: 0; }
+.mind-canvas-transition { z-index: 1; opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+.mind-canvas-transition.is-visible { opacity: 1; }
 .mind-visual-caption { margin-top: 10px; font: 8px var(--mono); letter-spacing: .03em; }
 .mind-caption-dot { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; background: var(--mint); vertical-align: 1px; }
 .mind-caption-arrow { margin: 0 5px; }
@@ -244,6 +247,9 @@ mark { padding: 0 4px; color: var(--ink); background: linear-gradient(transparen
 .mind-output-yellow { background: var(--yellow); }
 .mind-output-blue { background: var(--blue); }
 @keyframes mindOutputIn { from { opacity: 0; transform: translateY(5px) rotate(-1deg); } to { opacity: 1; transform: translateY(0) rotate(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .mind-canvas-transition { transition: none; }
+}
 .mind-control-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .65fr); align-items: center; gap: 20px; min-height: 66px; padding: 12px 15px; border-top: 1px solid var(--ink); }
 .mind-chapter-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
 .mind-chapter-tabs button { border: 1px solid var(--ink); padding: 8px 10px; background: var(--paper); font: 8px var(--mono); cursor: pointer; transition: transform .18s, background .18s; }

@@ -215,6 +215,7 @@ function mindCompilerWindow() {
             <div class="mind-panel-heading"><span>01 / SIGNAL MAP</span><span data-mind-phase>ORGANIC SIGNAL</span></div>
             <div class="mind-canvas-frame">
               <canvas data-mind-canvas role="img" aria-label="Animated diagram of thought becoming a circuit"></canvas>
+              <canvas class="mind-canvas-transition" data-mind-transition aria-hidden="true"></canvas>
             </div>
             <div class="mind-visual-caption"><span class="mind-caption-dot"></span> HUMAN SIGNAL <span class="mind-caption-arrow">→</span> COMPUTABLE SYSTEM
             </div>

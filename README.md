@@ -30,7 +30,7 @@ in a lightbox; Escape closes it, and the arrow keys move between photos.
 index.html
 style.css
 script.js
-mind-compiler.js  → Home-page synapse-to-circuit animation
+mind-compiler.js  → Home-page three-chapter canvas animation
 assets/
   images/
     projects/     → project visuals (1.jpeg ... 6.jpeg)
