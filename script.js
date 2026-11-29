@@ -1,200 +1,113 @@
 const projects = [
   {
-    title: "Marketing Part Timer — BINUS Bandung",
-    category: "Marketing",
-    filter: "marketing",
-    year: "2025–present",
-    description: "Supporting campus marketing activities and communicating the BINUS Bandung experience to prospective students.",
-    image: "assets/images/projects/1.jpeg",
-    tools: ["Figma", "User Research", "UX Writing"],
-    overview: "A hands-on role supporting promotional activities, content, and communication for BINUS Bandung.",
-    problem: "Campus information needs to feel clear, approachable, and relevant to prospective students.",
-    process: "Contributed to campaign preparation, audience-facing communication, and event-related marketing activities.",
-    role: "Marketing Part Timer",
-    outcome: "Gained practical experience in teamwork, audience communication, and campus campaign execution.",
-    reflection: "This role strengthened my understanding of how communication and audience insight shape a message."
+    number: "01",
+    title: "Google Student Ambassador",
+    shortTitle: "Google Student Ambassador (2026 Batch 2)",
+    category: "Community & Tech",
+    filter: "community",
+    year: "2026",
+    role: "Google Student Ambassador",
+    timeline: "2026 · Batch 2",
+    highlight: "Campus tech workshops & digital literacy",
+    summary: "Representing BINUS University and connecting Google's technology ecosystem with the student community.",
+    overview: "Representing BINUS University as a bridge between Google's technology ecosystem, AI developments, and the student community. Hosting tech workshops, driving digital literacy, and empowering students to use Google tools for academic, creative, and career growth.",
+    image: "assets/images/projects/1.jpeg"
   },
   {
-    title: "Photographer — MotionPic Studio",
-    category: "Photography",
-    filter: "photography",
-    year: "2025–present",
-    description: "Creating and capturing visual content through photography work with MotionPic Studio.",
+    number: "02",
+    title: "Published Works",
+    shortTitle: "Published Works (Halo Penulis Group)",
+    category: "Published Writing",
+    filter: "writing",
+    year: "2025–2026",
+    role: "Selected Author (Penulis Terpilih)",
+    timeline: "2025–2026 · National anthologies",
+    highlight: "Two HPSBN-registered print anthologies",
+    summary: "National writing competition selections published in registered print anthologies.",
+    overview: "Officially recognized as Selected Author (Penulis Terpilih) in national writing competitions hosted by Halo Penulis Group and Penerbit Halo Adil Sejahtera. Both works were published in HPSBN-registered print anthologies.",
     image: "assets/images/projects/2.jpeg",
-    tools: ["Survey Design", "Statistics", "Academic Writing"],
-    overview: "Photography work focused on producing visual material for creative and documentation needs.",
-    problem: "Every visual project needs images that communicate atmosphere, subject, and story effectively.",
-    process: "Prepared for shoots, worked with the team on visual direction, and selected images that best represented the moment.",
-    role: "Photographer",
-    outcome: "Built practical experience in visual storytelling, composition, and working within a creative team.",
-    reflection: "Photography taught me to pay closer attention to light, timing, and the details that make an image feel alive."
+    books: [
+      { title: "Kisah Kita Tanpa Titik", event: "Lomba Menulis Batch 08 Vol. 03", date: "July 22–29, 2026", registration: "202-2026-00048-0 to 00051-0", certificate: "assets/certificates/kisah-kita-tanpa-titik.jpg" },
+      { title: "Sepucuk Rasa yang Kusimpan", event: "Lomba Surat Batch 22 Vol. 02", date: "July 30–August 6, 2026", registration: "202-2026-00058-9 & 00068-8", certificate: "assets/certificates/sepucuk-rasa-yang-kusimpan.jpg" }
+    ]
   },
   {
-    title: "Creative Photography",
-    category: "Photography",
-    filter: "creative",
-    year: "2025",
-    description: "A personal series exploring solitude and city light, shot across late nights in Jakarta.",
-    image: "assets/images/projects/3.jpeg",
-    tools: ["Photography", "Lightroom"],
-    overview: "A photo series built around the quiet hours of a busy city — the moments between activity.",
-    problem: "N/A — a personal creative exploration rather than a brief.",
-    process: "Shot over several months, mostly handheld, favoring available light over staged setups.",
-    role: "Photographer",
-    outcome: "A 20-image series shown informally to friends and used across this portfolio.",
-    reflection: "Photography keeps my observational instincts sharp — the same instinct I use in research."
-  },
-  {
-    title: "Campus & Marketing Project",
-    category: "Marketing",
-    filter: "creative",
+    number: "03",
+    title: "Personal Portfolio & Interactive Web",
+    shortTitle: "Personal Portfolio & Interactive Web",
+    category: "Web & Campus",
+    filter: "web",
     year: "2026",
-    description: "Creative direction and content for a campus promotional campaign aimed at incoming students.",
-    image: "assets/images/projects/4.jpeg",
-    tools: ["Content Strategy", "Canva", "Social Media"],
-    overview: "A student-led campaign to help prospective students understand campus life beyond the brochure.",
-    problem: "Official materials felt distant and overly polished for the audience they were meant for.",
-    process: "Worked with a small team to plan content pillars, shoot short-form video, and write captions in a more human voice.",
-    role: "Creative Contributor",
-    outcome: "A content series that ran across the campaign's social channels.",
-    reflection: "Marketing and psychology overlap more than I expected — both are about understanding an audience first."
-  },
-  {
-    title: "Academic Projects",
-    category: "Academic / UX",
-    filter: "academic",
-    year: "2026",
-    description: "A collection of coursework projects applying psychological frameworks to interface and service design.",
-    image: "assets/images/projects/5.jpeg",
-    tools: ["Research", "Figma", "Prototyping"],
-    overview: "Selected coursework where psychology theory was applied directly to design briefs.",
-    problem: "Coursework briefs often separate theory from practice — this collection tries to close that gap.",
-    process: "Applied frameworks like cognitive load theory and behavioral triggers to real prototype decisions.",
-    role: "Student Designer",
-    outcome: "Several prototypes and reflective write-ups submitted across two semesters.",
-    reflection: "Theory only becomes useful once you've tried to break it against a real design decision."
-  },
-  {
-    title: "Personal Experiments",
-    category: "Experiments",
-    filter: "technology",
-    year: "2026",
-    description: "Small, self-directed builds used to test ideas about behavior, interaction, and interface feel.",
-    image: "assets/images/projects/6.jpeg",
-    tools: ["HTML", "CSS", "JavaScript"],
-    overview: "A loose collection of prototypes built purely to test an idea — not for a client or a class.",
-    problem: "Some questions are easier to answer by building than by writing about them.",
-    process: "Short build cycles, usually a weekend each, followed by informal user testing with classmates.",
     role: "Designer & Developer",
-    outcome: "A handful of working prototypes, some of which fed directly into coursework.",
-    reflection: "These experiments are where most of my actual learning happens."
+    timeline: "2026 · Ongoing",
+    highlight: "MIND_COMPILER.app canvas animation",
+    summary: "A personal interactive platform bringing Digital Psychology together with a retro-modern OS interface.",
+    overview: "Designed and developed a centralized interactive platform combining Digital Psychology concepts, retro-modern OS UI, and custom canvas animations in MIND_COMPILER.app.",
+    image: "assets/images/projects/3.jpeg"
+  },
+  {
+    number: "04",
+    title: "Campus & Marketing Projects",
+    shortTitle: "Campus & Marketing Projects (BINUS @Bandung)",
+    category: "Web & Campus",
+    filter: "web",
+    year: "2025–Now",
+    role: "Marketing Part Timer",
+    timeline: "2025–Now · BINUS @Bandung",
+    highlight: "Student engagement & campus promotion",
+    summary: "Visual campaigns and student-facing communication as part of the BINUS @Bandung marketing and promotion team.",
+    overview: "Contributing visual campaigns, student engagement media, and digital communication projects as part of the BINUS @Bandung marketing and promotion team.",
+    image: "assets/images/projects/4.jpeg"
   }
 ];
 
-const identityCards = [
-  { title: "Psychology", desc: "Understanding how people think and decide." },
-  { title: "Technology", desc: "Building the systems people interact with." },
-  { title: "UX / UI", desc: "Shaping experiences that feel considerate." },
-  { title: "Human Behavior", desc: "Observing patterns before designing for them." },
-  { title: "Digital Experience", desc: "The feeling a product leaves behind." },
-  { title: "Creative Work", desc: "Photography, writing, and visual ideas." }
+const experiences = [
+  { date: "2026 · Batch 2", title: "Google Student Ambassador", organization: "Bina Nusantara University", description: "Bridging Google's tech ecosystem, AI developments, and the campus community through tech workshops and digital literacy." },
+  { date: "2025–Now", title: "Marketing Part Timer", organization: "BINUS @Bandung", description: "Campus promotion, public communication, and student engagement initiatives." },
+  { date: "2024–Present", title: "Photographer", organization: "MotionPic Studio", description: "Commercial studio setups, portraiture, lighting control, and creative visual media production." },
+  { date: "2026", title: "Published Author (Penulis Terpilih)", organization: "Halo Penulis Group", description: "National writing competition awardee with HPSBN-registered print anthologies." }
 ];
 
-const thinkStages = [
-  { name: "Observe", desc: "Understanding people before designing for them." },
-  { name: "Understand", desc: "Turning observations into meaningful insights." },
-  { name: "Design", desc: "Creating experiences that respond to human needs." },
-  { name: "Test", desc: "Seeing how people actually interact with the experience." },
-  { name: "Reflect", desc: "Learning from what worked — and what didn't." }
-];
-
-const timelineData = [
-  { year: "2022–2025", title: "SMAN 18 Bandung", desc: "Completed high school while developing an interest in creative work and communication." },
-  { year: "2025 - present", title: "BINUS University", desc: "Studying Digital Psychology at BINUS University." }
+const capabilities = [
+  { title: "Digital Psychology & HCI", items: ["Human behavior", "Digital experience", "Human-computer interaction"] },
+  { title: "Web & Interactive Tech", items: ["HTML · CSS · JavaScript", "Interactive interfaces", "Canvas animation"] },
+  { title: "Visual Media & Photography", items: ["Portraiture & studio lighting", "Visual storytelling", "Photo editing"] },
+  { title: "Creative Writing & Public Comms", items: ["Published writing", "Workshop hosting", "Campus communication"] }
 ];
 
 const gallery = [
-  { image: "assets/images/creative/L1.jpeg", title: "Creative Photo 01", category: "Personal Photography", year: "Personal Work" },
-  { image: "assets/images/creative/L2.jpeg", title: "Creative Photo 02", category: "Personal Photography", year: "Personal Work" },
-  { image: "assets/images/creative/L3.jpeg", title: "Creative Photo 03", category: "Personal Photography", year: "Personal Work" },
-  { image: "assets/images/creative/P1.jpeg", title: "Creative Photo 04", category: "Personal Photography", year: "Personal Work" },
-  { image: "assets/images/creative/P2.jpeg", title: "Creative Photo 05", category: "Personal Photography", year: "Personal Work" },
-  { image: "assets/images/creative/P3.jpeg", title: "Creative Photo 06", category: "Personal Photography", year: "Personal Work" }
+  { image: "assets/photography/frame-01.jpeg", title: "Frame 01", category: "Landscape & Mood", lighting: "Available light; held soft to keep the scene calm.", mood: "Quiet, open, and observant.", story: "A small pause to notice the atmosphere around a place." },
+  { image: "assets/photography/frame-02.jpeg", title: "Frame 02", category: "Candid & Street", lighting: "Natural ambient light with the moment left unposed.", mood: "Everyday movement, caught in passing.", story: "A candid detail that turns an ordinary scene into a memory." },
+  { image: "assets/photography/frame-03.jpeg", title: "Frame 03", category: "Studio & Portrait", lighting: "Shaped light that draws attention to the subject.", mood: "Intentional, warm, and personal.", story: "Portraiture built around expression and connection." },
+  { image: "assets/photography/frame-04.jpeg", title: "Frame 04", category: "Landscape & Mood", lighting: "The available light sets the contrast and pace.", mood: "A little cinematic, a little contemplative.", story: "A study in how light changes the feeling of a frame." },
+  { image: "assets/photography/frame-05.jpeg", title: "Frame 05", category: "Candid & Street", lighting: "Natural light; framing follows the scene as it unfolds.", mood: "Unscripted and close to daily life.", story: "Visual notes from the in-between moments." },
+  { image: "assets/photography/frame-06.jpeg", title: "Frame 06", category: "Studio & Portrait", lighting: "Controlled studio light for a clean, deliberate frame.", mood: "Thoughtful and expressive.", story: "A portrait shaped through composition, light, and attention." }
 ];
 
-const skills = [
-  { name: "Psychology Research", desc: "Designing studies and interpreting behavior." },
-  { name: "UX Research", desc: "Interviews, testing, and synthesis." },
-  { name: "UI Design", desc: "Interfaces that are clear and considerate." },
-  { name: "Python", desc: "Writing programs, working with data, and exploring practical solutions." },
-  { name: "C Programming", desc: "Understanding programming fundamentals and structured problem-solving." },
-  { name: "HTML", desc: "Structuring content on the web." },
-  { name: "CSS", desc: "Giving structure a feeling." },
-  { name: "JavaScript", desc: "Making interfaces respond." },
-  { name: "Canva", desc: "Creating visual content for presentations and social media." },
-  { name: "CapCut", desc: "Editing video content with timing, transitions, and visual rhythm." },
-  { name: "Microsoft Office", desc: "Working with Word, PowerPoint, Excel, and everyday productivity tools." },
-  { name: "Photography", desc: "Observing light and moments." },
-  { name: "Content Creation", desc: "Writing and producing for an audience." },
-  { name: "Communication", desc: "Explaining ideas clearly, to anyone." },
-  { name: "Teamwork", desc: "Collaborating, sharing responsibilities, and supporting a shared goal." }
+const photoFilters = ["All Frames", "Landscape & Mood", "Candid & Street", "Studio & Portrait"];
+const email = "rrizqiaramada@gmail.com";
+const contactItems = [
+  { label: "EMAIL", value: email },
+  { label: "PHONE / WHATSAPP", value: "+62 811-2128-039" },
+  { label: "SOCIAL MEDIA", value: "@muhammadrrafy" },
+  { label: "WEBSITE", value: "rrizqiaramada.github.io/Website-Raffi" }
 ];
-
-const filters = [
-  { key: "all", label: "Everything" },
-  { key: "marketing", label: "Marketing" },
-  { key: "photography", label: "Photography" },
-  { key: "creative", label: "Creative" },
-  { key: "academic", label: "Academic" },
-  { key: "technology", label: "Experiments" }
-];
-
+const colors = ["yellow", "mint", "pink", "blue"];
 const app = document.querySelector("#app");
 const nav = document.querySelector("#windowNav");
 const menuToggle = document.querySelector("#menuToggle");
-const email = "raffi.rizqiaramada@example.com";
-const PLACEHOLDER = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
-  "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='#f1eee8'/><path d='M0 400L250 180l150 130 130-100 270 240' fill='none' stroke='#d8d1c5' stroke-width='12'/></svg>"
+const indicator = nav.querySelector(".active-indicator");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const photoPlaceholder = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='#f1eee8'/><path d='M0 500L250 220l150 130 130-100 270 250' fill='none' stroke='#d8d1c5' stroke-width='12'/></svg>"
 );
-const colors = ["yellow", "mint", "pink", "blue"];
-let activeFilter = "all";
 let navigationTimer;
+let enterTimer;
 let activePhotoIndex = 0;
-
-function skillTags() {
-  return skills.map((skill, i) => `
-    <button class="skill-tag ${colors[i % colors.length]}" data-skill="${i}" aria-label="${skill.name}: ${skill.desc}">
-      ${skill.name}<span aria-hidden="true"> ↗</span>
-    </button>
-  `).join("");
-}
-
-function projectCard(project, index, featured = false) {
-  return `
-    <a class="folder-card ${featured ? "featured-card" : ""}" href="#/project/${index}" data-filter="${project.filter}">
-      <span class="folder-tab">#PROJECT ${String(index + 1).padStart(2, "0")}</span>
-      <div class="folder-image"><img src="${project.image}" alt="${project.title}" loading="lazy"></div>
-      <div class="folder-info">
-        <div><span class="eyebrow">${project.category} · ${project.year}</span><h3>${project.title}</h3></div>
-        <span class="folder-arrow" aria-hidden="true">↗</span>
-      </div>
-      <p>${project.description}</p>
-    </a>
-  `;
-}
+let selectedTopic = "";
 
 function pageHeading(kicker, title, note = "") {
   return `<div class="page-heading"><span class="eyebrow">${kicker}</span><h1>${title}</h1>${note ? `<p class="hand-note">${note}</p>` : ""}</div>`;
-}
-
-function photoCard(item, index, extraClass = "") {
-  return `
-    <button class="polaroid photo-button ${extraClass}" data-photo="${index}" aria-label="View ${item.title}">
-      <span class="tape" aria-hidden="true"></span>
-      <img src="${item.image}" alt="${item.title}" loading="lazy">
-      <span class="photo-caption">${item.title}<small>${item.category}</small></span>
-    </button>
-  `;
 }
 
 function mindCompilerWindow() {
@@ -209,7 +122,6 @@ function mindCompilerWindow() {
           <span class="mind-live"><i aria-hidden="true">●</i> LIVE LOOP</span>
           <button class="mind-toggle" type="button" data-mind-toggle aria-pressed="false" aria-label="Play animation">Play <span aria-hidden="true">▶</span></button>
         </header>
-
         <div class="mind-panels">
           <section class="mind-visual-panel" aria-label="Synapse to circuit animation">
             <div class="mind-panel-heading"><span>01 / SIGNAL MAP</span><span data-mind-phase>ORGANIC SIGNAL</span></div>
@@ -217,10 +129,8 @@ function mindCompilerWindow() {
               <canvas data-mind-canvas role="img" aria-label="Animated diagram of thought becoming a circuit"></canvas>
               <canvas class="mind-canvas-transition" data-mind-transition aria-hidden="true"></canvas>
             </div>
-            <div class="mind-visual-caption"><span class="mind-caption-dot"></span> HUMAN SIGNAL <span class="mind-caption-arrow">→</span> COMPUTABLE SYSTEM
-            </div>
+            <div class="mind-visual-caption"><span class="mind-caption-dot"></span> HUMAN SIGNAL <span class="mind-caption-arrow">→</span> COMPUTABLE SYSTEM</div>
           </section>
-
           <section class="mind-terminal" aria-label="Thought compiled into pseudocode">
             <div class="mind-terminal-heading"><span>02 / THOUGHT → LOGIC</span><span data-mind-index>01 / 03</span></div>
             <p class="mind-thought" data-mind-note></p>
@@ -231,7 +141,6 @@ function mindCompilerWindow() {
             <div class="mind-output-row"><span class="mind-output" data-mind-output hidden></span></div>
           </section>
         </div>
-
         <footer class="mind-control-bar">
           <div class="mind-chapter-tabs" role="tablist" aria-label="Choose an animation chapter">
             <button type="button" role="tab" data-mind-tab="0" aria-selected="true" tabindex="0">01. EMPATHY</button>
@@ -248,178 +157,195 @@ function mindCompilerWindow() {
   `;
 }
 
+function pillarCard(title, detail, href, tone, number) {
+  return `<a class="pillar-card ${tone}" href="${href}"><span class="mono">0${number} / QUICK JUMP</span><strong>${title}</strong><small>${detail}</small><span class="pillar-arrow" aria-hidden="true">↗</span></a>`;
+}
+
 function homePage() {
   return `
     <section class="home-hero page-pad">
       <span class="scribble sticker sticker-top">Curious by nature ✳</span>
       <span class="scribble sticker sticker-side">B29 · Bandung</span>
       <span class="shape-sticker star-sticker" aria-hidden="true">✳</span>
-      <p class="eyebrow hero-label">DIGITAL PSYCHOLOGY STUDENT · BINUS UNIVERSITY</p>
+      <p class="eyebrow hero-label">Digital Psychology — BINUS University @Bandung (B29)</p>
       <h1 class="hero-name">MUHAMMAD RAFFI<br><span>RIZQIARAMADA</span></h1>
-      <p class="hero-tagline">I explore the space between <mark>human behavior</mark>,<br class="desktop-break"> technology, and digital experiences.</p>
-      <div class="hero-actions"><a class="ink-button" href="#/works">Explore my work <span>↗</span></a><a class="text-link" href="#/about">A little about me ↓</a></div>
+      <p class="hero-tagline">Exploring the space between <mark>human behavior</mark>,<br class="desktop-break"> technology, and digital experiences.</p>
+      <div class="hero-actions"><a class="ink-button" href="#/works">Explore My Work <span>↗</span></a><a class="text-link" href="#/about">About Me ↓</a></div>
       <span class="hero-index mono">PORTFOLIO / 2026</span>
     </section>
-
     ${mindCompilerWindow()}
-
-    <section class="intro-section page-pad ruled-section">
-      <div class="section-topline"><span class="eyebrow">01 — A LITTLE INTRO</span><span class="mono">GET TO KNOW ME</span></div>
-      <div class="intro-grid">
-        <div class="intro-copy">
-          <span class="outline-label">what's up?</span>
-          <h2>PEOPLE FIRST.<br>ALWAYS CURIOUS.</h2>
-          <p>I'm a Digital Psychology student interested in how people think, behave, and respond to technology. My experience combines marketing, photography, research, and creative work.</p>
-          <p>I enjoy creating work that communicates clearly, feels relevant to its audience, and connects human behavior with digital experiences.</p>
-          <a class="text-link" href="#/about">Read my story <span>↗</span></a>
-        </div>
-        <div class="intro-visual">
-          ${photoCard(gallery[0], 0, "intro-polaroid")}
-          <div class="intro-photo-details">
-            <span class="scribble photo-note">looking a little closer ↗</span>
-            <div class="note-card yellow-note intro-focus">
-              <span class="mono">CURRENT FOCUS</span>
-              <strong>Digital Psychology</strong>
-              <small>BINUS University · B29</small>
-            </div>
-          </div>
-        </div>
+    <section class="home-pillars page-pad">
+      <div class="section-topline"><span class="eyebrow">A FEW OPEN TABS</span><span class="mono">PICK A STARTING POINT</span></div>
+      <div class="pillar-grid">
+        ${pillarCard("Google Student Ambassador", "(2026)", "#/project/0", "yellow-note", 1)}
+        ${pillarCard("Published Works", "(2025–2026)", "#/project/1", "pink-note", 2)}
+        ${pillarCard("Creative Photography", "(2024–Now)", "#/playground", "mint-note", 3)}
+        ${pillarCard("Personal Website & Tech", "Interactive web", "#/project/2", "blue-note", 4)}
       </div>
-      <div class="skill-cloud">${skillTags()}</div>
-      <p class="skill-description" id="skillDescription" aria-live="polite">Tap a tag to see what I bring to it.</p>
     </section>
-
-    <section class="featured-section page-pad">
-      <div class="section-topline"><span class="eyebrow">02 — SELECTED EXPERIENCE</span><span class="mono">A FEW THINGS I'VE DONE</span></div>
-      <div class="section-title-row"><h2>FEATURED<br>WORKS<span class="title-period">.</span></h2><a class="text-link" href="#/works">All works <span>↗</span></a></div>
-      <div class="featured-grid">${projects.slice(0, 3).map((project, i) => projectCard(project, i, true)).join("")}</div>
-    </section>
-
-    ${contactCta()}
-  `;
-}
-
-function contactCta() {
-  return `
-    <section class="talk-section page-pad ruled-section">
-      <span class="eyebrow">HAVE A GOOD ONE IN MIND?</span>
-      <span class="smiley" aria-hidden="true">☺</span>
+    <section class="talk-section page-pad ruled-section home-talk">
+      <span class="eyebrow">HAVE A GOOD ONE IN MIND?</span><span class="smiley" aria-hidden="true">☺</span>
       <h2>LET'S TALK<span class="title-period">.</span></h2>
-      <p class="hand-note">I'd love to hear what you're thinking.</p>
-      <a class="ink-button" href="#/contact">Say hello <span>↗</span></a>
+      <p class="hand-note">A small hello can start something good.</p><a class="ink-button" href="#/contact">Get in touch <span>↗</span></a>
     </section>
   `;
 }
 
 function aboutPage() {
   return `
-    <section class="subpage page-pad">
-      ${pageHeading("A BIT MORE ABOUT ME", "ABOUT", "Still learning, always paying attention.")}
-      <div class="about-story ruled-section">
-        <div class="story-aside"><span class="outline-label">the short version</span>${photoCard(gallery[2], 2, "story-photo")}<span class="scribble">a student of people<br>& little details</span></div>
-        <div class="story-main">
-          <h2>HUMAN BEHAVIOR<br>MEETS THE DIGITAL WORLD.</h2>
-          <p>I'm a Digital Psychology student interested in how people think, behave, and respond to technology. My experience combines marketing, photography, research, and creative work.</p>
-          <p>I enjoy creating work that communicates clearly, feels relevant to its audience, and connects human behavior with digital experiences.</p>
-          <div class="note-card yellow-note"><span class="mono">CURRENT CHAPTER</span><h3>BINUS University</h3><p>Digital Psychology · 2025–present</p></div>
-          <div class="about-interests"><h3>What I'm drawn to</h3><p>Marketing, photography, digital psychology, visual communication, and creative projects.</p></div>
+    <section class="subpage page-pad about-page">
+      ${pageHeading("THE PERSON BEHIND THE PIXELS", "ABOUT", "People, patterns, and the things in between.")}
+      <section class="about-story ruled-section">
+        <div class="story-aside">
+          <span class="outline-label">a short introduction</span>
+          <figure class="polaroid story-photo"><span class="tape" aria-hidden="true"></span><img src="assets/photography/frame-03.jpeg" alt="Portrait photography by Raffi"><figcaption class="photo-caption">Raffi, behind the lens<small>BANDUNG · INDONESIA</small></figcaption></figure>
+          <span class="scribble">a student of people<br>& little details</span>
         </div>
-      </div>
-      <div class="about-columns">
-        <div><span class="eyebrow">HOW I THINK</span><h2>OBSERVE.<br>UNDERSTAND.<br>MAKE SOMETHING.</h2></div>
-        <div class="think-list">${thinkStages.map((stage, i) => `<article class="think-item"><span class="mono">0${i + 1}</span><div><h3>${stage.name}</h3><p>${stage.desc}</p></div></article>`).join("")}</div>
-      </div>
-      <aside class="curious-note ruled-section"><span class="eyebrow">A THOUGHT I KEEP COMING BACK TO</span><p>Every interface is designed for someone. I'm interested in understanding who that someone is.</p></aside>
-      <div class="timeline-section ruled-section">
-        <span class="eyebrow">A FEW MILESTONES</span><h2>THE JOURNEY SO FAR</h2>
-        <div class="timeline">${timelineData.map((item, i) => `<article class="timeline-item ${colors[(i + 1) % colors.length]}"><span class="mono">${item.year}</span><h3>${item.title}</h3><p>${item.desc}</p></article>`).join("")}</div>
-      </div>
-      <div class="identity-section">
-        <span class="eyebrow">THE QUESTIONS THAT KEEP ME CURIOUS</span><h2>MY INTERESTS, IN A NUTSHELL</h2>
-        <div class="identity-grid">${identityCards.map((item, i) => `<article class="identity-card ${colors[i % colors.length]}"><span class="mono">0${i + 1}</span><h3>${item.title}</h3><p>${item.desc}</p></article>`).join("")}</div>
-      </div>
-      <div class="skills-section"><span class="eyebrow">A TOOLKIT IN PROGRESS</span><h2>THINGS I CAN DO</h2><div class="skill-cloud">${skillTags()}</div><p class="skill-description" id="skillDescription" aria-live="polite">Tap a tag to see what I bring to it.</p></div>
+        <div class="story-main">
+          <h2>HUMAN BEHAVIOR<br>MEETS DIGITAL INNOVATION.</h2>
+          <p>Welcome to my portfolio, where human psychology meets digital innovation and visual storytelling. I am a Digital Psychology student at BINUS @Bandung University and a Google Student Ambassador 2026.</p>
+          <p>I’m interested in understanding human behavior in digital environments and turning those insights into thoughtful experiences. Alongside that, I craft visual media, drive student engagement through technology, and host campus workshops that make digital tools feel approachable.</p>
+          <p>Across psychology, communication, and creative production, I enjoy bridging technology with human-centric design.</p>
+        </div>
+      </section>
+      <section class="timeline-section ruled-section">
+        <span class="eyebrow">EXPERIENCE, IN TIME</span><h2>WHERE I'VE BEEN SHOWING UP</h2>
+        <div class="timeline">${experiences.map((item, i) => `<article class="timeline-item ${colors[i]}"><span class="mono timeline-date">${item.date}</span><h3>${item.title}</h3><span class="timeline-org">${item.organization}</span><p>${item.description}</p></article>`).join("")}</div>
+      </section>
+      <section class="capabilities-section">
+        <span class="eyebrow">A FLEXIBLE TOOLKIT</span><h2>CORE CAPABILITIES</h2>
+        <div class="capability-grid">${capabilities.map((group, i) => `<article class="capability-note ${colors[i]}"><span class="mono">0${i + 1} / CAPABILITY</span><h3>${group.title}</h3><ul>${group.items.map(item => `<li>${item}</li>`).join("")}</ul></article>`).join("")}</div>
+      </section>
     </section>
+  `;
+}
+
+const workFilters = [
+  { key: "all", label: "ALL" },
+  { key: "community", label: "COMMUNITY & TECH" },
+  { key: "writing", label: "PUBLISHED WRITING" },
+  { key: "web", label: "WEB & CAMPUS" }
+];
+
+function projectCard(project) {
+  return `
+    <article class="folder-card work-folder" data-filter="${project.filter}">
+      <span class="folder-tab">#${project.number} · ${project.year}</span>
+      <div class="folder-info"><div><span class="eyebrow">${project.category}</span><h3>${project.shortTitle}</h3></div><span class="folder-arrow" aria-hidden="true">↗</span></div>
+      <p>${project.summary}</p>
+      <a class="folder-open" href="#/project/${Number(project.number) - 1}">Open Case Study <span aria-hidden="true">→</span></a>
+    </article>
   `;
 }
 
 function worksPage() {
   return `
     <section class="subpage page-pad works-page">
-      ${pageHeading("NOT JUST A JOB TITLE", "WORKS", "Experiences, experiments, and things that taught me something.")}
+      ${pageHeading("SELECTED WORK & EXPERIENCE", "WORKS", "Four folders, each with a different story.")}
       <div class="filter-row" role="group" aria-label="Filter work">
-        ${filters.map((filter, i) => `<button class="filter-pill ${i === 0 ? "active" : ""}" data-filter-button="${filter.key}">${filter.label}</button>`).join("")}
+        ${workFilters.map((filter, i) => `<button class="filter-pill ${i === 0 ? "active" : ""}" type="button" data-filter-button="${filter.key}" aria-pressed="${i === 0}">${filter.label}</button>`).join("")}
       </div>
-      <div class="works-grid" id="worksGrid">${projects.map((project, i) => projectCard(project, i)).join("")}</div>
+      <div class="works-grid" id="worksGrid">${projects.map(projectCard).join("")}</div>
     </section>
   `;
+}
+
+function certificateSlot(book, index) {
+  return `<figure class="certificate-slot"><img alt="Certificate for ${book.title}" loading="lazy"><figcaption><span class="mono">CERTIFICATE 0${index + 1} / IMAGE SLOT</span><strong>${book.title}</strong><code>${book.certificate}</code></figcaption></figure>`;
 }
 
 function detailPage(index) {
   const project = projects[index];
   if (!project) return notFoundPage();
+  const writingDetails = project.books ? `
+    <section class="publication-section ruled-section">
+      <span class="eyebrow">PRINTED & REGISTERED</span><h2>TWO SELECTED WORKS</h2>
+      <div class="publication-grid">${project.books.map((book, i) => `<article class="publication-card"><span class="mono">0${i + 1} / ANTHOLOGY</span><h3>“${book.title}”</h3><p>${book.event}</p><p>${book.date}</p><p>HPSBN ${book.registration}</p></article>`).join("")}</div>
+      <div class="certificate-grid">${project.books.map(certificateSlot).join("")}</div>
+    </section>` : "";
   return `
     <article class="subpage page-pad detail-page">
-      <a class="back-link" href="#/works">← Back to works</a>
-      <div class="detail-heading"><span class="eyebrow">${project.category} · ${project.year}</span><h1>${project.title}</h1><p>${project.description}</p></div>
+      <a class="back-link" href="#/works">← Back to Works</a>
+      <div class="detail-heading"><span class="eyebrow">#${project.number} · ${project.category} · ${project.year}</span><h1>${project.title}</h1><p>${project.summary}</p></div>
       <div class="detail-meta">
         <div class="note-card yellow-note"><span class="mono">ROLE</span><p>${project.role}</p></div>
-        <div class="note-card mint-note"><span class="mono">TIMELINE</span><p>${project.year}</p></div>
-        <div class="note-card pink-note"><span class="mono">TOOLS & TOPICS</span><p>${project.tools.join(" · ")}</p></div>
+        <div class="note-card mint-note"><span class="mono">TIMELINE</span><p>${project.timeline}</p></div>
+        <div class="note-card pink-note"><span class="mono">CATEGORY</span><p>${project.category}</p></div>
+        <div class="note-card blue-note"><span class="mono">HIGHLIGHT</span><p>${project.highlight}</p></div>
       </div>
-      <figure class="detail-visual"><img src="${project.image}" alt="${project.title}"></figure>
-      <div class="detail-story">
-        <div><span class="eyebrow">THE BACKGROUND</span><h2>A LITTLE CONTEXT</h2><p>${project.overview}</p></div>
-        <div><span class="eyebrow">THE CHALLENGE</span><h2>WHAT NEEDED ATTENTION</h2><p>${project.problem}</p></div>
-        <div><span class="eyebrow">THE PROCESS</span><h2>HOW I APPROACHED IT</h2><p>${project.process}</p></div>
-        <div><span class="eyebrow">MY PART</span><h2>ROLE & CONTRIBUTION</h2><p>${project.role}</p></div>
-      </div>
-      <section class="results-section ruled-section"><span class="eyebrow">THE RESULTS</span><h2>WHAT I TOOK AWAY</h2><div class="result-cards"><div class="result-card mint-note"><span class="mono">OUTCOME</span><p>${project.outcome}</p></div><div class="result-card blue-note"><span class="mono">REFLECTION</span><p>${project.reflection}</p></div></div></section>
-      <div class="detail-tools"><span class="eyebrow">TOOLS & TOPICS</span><div class="skill-cloud">${project.tools.map((tool, i) => `<span class="skill-tag ${colors[i % colors.length]}">${tool}</span>`).join("")}</div></div>
-      <a class="next-project ink-button" href="#/project/${(index + 1) % projects.length}">Next project <span>↗</span></a>
+      <figure class="detail-visual"><img src="${project.image}" alt="${project.title}" loading="lazy"></figure>
+      <section class="detail-story"><span class="eyebrow">THE STORY</span><h2>WHAT THIS WORK MEANS</h2><p>${project.overview}</p></section>
+      ${writingDetails}
+      <a class="next-project ink-button" href="#/project/${(index + 1) % projects.length}">Next case study <span>↗</span></a>
     </article>
   `;
+}
+
+function folderCard(category, index) {
+  const items = gallery
+    .map((item, photoIndex) => ({ ...item, photoIndex }))
+    .filter(item => item.category === category);
+  const art = ["aurora", "ember", "verdant"][index];
+  return `
+    <article class="glass-folder glass-folder-${art}" data-folder-category="${category}" tabindex="0" role="button" aria-expanded="false" aria-label="Open ${category} folder">
+      <span class="glass-folder-shadow" aria-hidden="true"></span>
+      <div class="folder-back" aria-hidden="true">
+        <span class="folder-art"></span>
+      </div>
+      <div class="folder-files">
+        ${items.map((item, fileIndex) => `
+          <button class="folder-file" type="button" data-photo="${item.photoIndex}" data-category="${item.category}" style="--file-index:${fileIndex}" aria-label="Inspect ${item.title}">
+            <img src="${item.image}" alt="" loading="lazy">
+            <span><strong>${item.title}</strong><small>${item.category}</small></span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="folder-front">
+        <span class="folder-meta">${String(index + 1).padStart(2, "0")} / COLLECTION</span>
+        <strong>${category}</strong>
+        <span class="folder-count">${items.length} frames</span>
+      </div>
+      <span class="folder-action" aria-hidden="true">＋</span>
+    </article>`;
 }
 
 function playgroundPage() {
   return `
     <section class="subpage page-pad playground-page">
-      ${pageHeading("OFF THE CLOCK", "JUST FOR FUN", "A collection of personal works, creative experiments, and visual explorations beyond any particular boundaries.")}
-      <div class="playground-board">
-        ${gallery.map((item, i) => photoCard(item, i, `tilt-${i % 4}`)).join("")}
-        <div class="board-note yellow-note"><span class="scribble">little moments<br>worth keeping ✳</span></div>
-        ${projects.slice(2, 4).map((project, i) => `<a class="playground-cutout tilt-${i + 1}" href="#/project/${i + 2}"><img src="${project.image}" alt="${project.title}" loading="lazy"><span>${project.title} ↗</span></a>`).join("")}
+      ${pageHeading("PHOTOGRAPHY · 2024–NOW", "PLAYGROUND", "Dedicated to the art of visual storytelling through composition, precise lighting control, and mood curation — from commercial studio setups and portraiture to candid frames.")}
+      <div class="filter-row photo-filter-row" role="group" aria-label="Filter photographs">
+        ${photoFilters.map((filter, i) => `<button class="filter-pill ${i === 0 ? "active" : ""}" type="button" data-photo-filter="${filter}" aria-pressed="${i === 0}">${filter}</button>`).join("")}
       </div>
+      <div class="playground-board playground-folders">
+        ${photoFilters.slice(1).map((category, index) => folderCard(category, index)).join("")}
+      </div>
+      <p class="folder-help"><span aria-hidden="true">↗</span> Hover to lean · Click to open · Choose a frame to inspect</p>
     </section>
   `;
 }
 
 function contactPage() {
+  selectedTopic = "";
   return `
     <section class="subpage page-pad contact-page">
-      ${pageHeading("GOOD THINGS START WITH A HELLO", "CONTACT")}
-      <div class="contact-collage">
-        ${photoCard(gallery[1], 1, "contact-photo contact-left")}
-        <div class="contact-card ruled-section">
-          <span class="outline-label">drop me a line</span><h2>LET'S MAKE<br>GOOD THINGS.</h2>
-          <p>Whether it's a digital experience, research idea, creative project, or simply a conversation about psychology and technology.</p>
-          <a class="email-address" href="mailto:${email}">${email}</a>
-          <button class="copy-email" data-copy-email>Copy email <span>↗</span></button>
-          <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
-          <div class="contact-links">
-            <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
-            <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+      ${pageHeading("A COLLABORATION HUB", "LET'S WORK", "Open for creative collaborations, tech community initiatives, visual media production, and digital psychology discussions.")}
+      <div class="contact-layout">
+        <div class="contact-card-grid">${contactItems.map((item, i) => `<button type="button" class="contact-copy-card ${colors[i]}" data-copy-value="${item.value}" aria-label="Copy ${item.label}: ${item.value}"><span class="mono">${item.label}</span><strong>${item.value}</strong><span class="copy-tooltip" aria-live="polite">Click to copy</span></button>`).join("")}</div>
+        <section class="topic-card ruled-section">
+          <span class="eyebrow">A GOOD PLACE TO START</span><h2>WHAT ARE WE BUILDING?</h2>
+          <div class="topic-tags" role="group" aria-label="Choose a collaboration topic">
+            ${["Creative Collab", "Tech Workshop", "Photography", "Digital Psychology"].map((topic, i) => `<button type="button" class="topic-tag ${colors[i]}" data-topic="${topic}" aria-pressed="false">${topic}</button>`).join("")}
           </div>
-        </div>
-        ${photoCard(gallery[4], 4, "contact-photo contact-right")}
+          <p class="topic-hint" aria-live="polite">Choose a topic to add it to your email subject.</p>
+          <a class="ink-button send-email" href="mailto:${email}?subject=${encodeURIComponent("Collaboration inquiry")}">Send Email <span>↗</span></a>
+        </section>
       </div>
     </section>
   `;
 }
 
 function notFoundPage() {
-  return `<section class="subpage page-pad not-found">${pageHeading("THAT PAGE IS A LITTLE LOST", "OOPS!") }<a class="ink-button" href="#/home">Back home <span>↗</span></a></section>`;
+  return `<section class="subpage page-pad not-found">${pageHeading("THAT PAGE IS A LITTLE LOST", "OOPS!")}<a class="ink-button" href="#/home">Back home <span>↗</span></a></section>`;
 }
 
 function parseRoute() {
@@ -427,39 +353,45 @@ function parseRoute() {
   return { page: parts[0] || "home", id: parts[1] };
 }
 
-function navigate() {
-  const { page, id } = parseRoute();
-  const renderers = {
-    home: homePage,
-    about: aboutPage,
-    works: worksPage,
-    playground: playgroundPage,
-    contact: contactPage
-  };
-  app.classList.add("page-leaving");
-  window.clearTimeout(navigationTimer);
-  navigationTimer = window.setTimeout(() => {
-    if (window.destroyMindCompiler) window.destroyMindCompiler();
-    app.innerHTML = page === "project" ? detailPage(Number(id)) : (renderers[page] || notFoundPage)();
-    app.classList.remove("page-leaving");
-    app.classList.add("page-entering");
-    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    updateNavigation(page);
-    bindPageInteractions();
-    window.setTimeout(() => app.classList.remove("page-entering"), 450);
-  }, 140);
-}
-
 function updateNavigation(page) {
-  document.querySelectorAll("[data-route]").forEach(link => {
-    const active = link.dataset.route === page;
-    link.classList.toggle("active", active);
-    if (active) link.setAttribute("aria-current", "page");
+  const active = nav.querySelector(`[data-route="${page}"]`);
+  nav.querySelectorAll("[data-route]").forEach(link => {
+    const isActive = link === active;
+    link.classList.toggle("active", isActive);
+    if (isActive) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
+  if (active) {
+    const wasHidden = getComputedStyle(nav).display === "none";
+    if (wasHidden) nav.classList.add("open");
+    indicator.style.width = `${active.offsetWidth}px`;
+    indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+    if (wasHidden) nav.classList.remove("open");
+  }
   nav.classList.remove("open");
   menuToggle.setAttribute("aria-expanded", "false");
   menuToggle.innerHTML = "MENU <span>＋</span>";
+}
+
+function navigate() {
+  const { page, id } = parseRoute();
+  const renderer = page === "project"
+    ? () => detailPage(Number(id))
+    : ({ home: homePage, about: aboutPage, works: worksPage, playground: playgroundPage, contact: contactPage }[page] || notFoundPage);
+  app.classList.remove("page-entering");
+  app.classList.add("page-leaving");
+  updateNavigation(page === "project" ? "works" : page);
+  window.clearTimeout(navigationTimer);
+  window.clearTimeout(enterTimer);
+  navigationTimer = window.setTimeout(() => {
+    if (window.destroyMindCompiler) window.destroyMindCompiler();
+    window.scrollTo({ top: 0, behavior: "auto" });
+    app.innerHTML = renderer();
+    app.classList.remove("page-leaving");
+    app.classList.add("page-entering");
+    bindPageInteractions();
+    enterTimer = window.setTimeout(() => app.classList.remove("page-entering"), reduceMotion.matches ? 1 : 700);
+  }, reduceMotion.matches ? 0 : 180);
 }
 
 function bindPageInteractions() {
@@ -467,53 +399,120 @@ function bindPageInteractions() {
   if (mindCompiler && window.initMindCompiler) window.initMindCompiler(mindCompiler);
 
   app.querySelectorAll("img").forEach(img => {
-    img.addEventListener("error", () => { img.src = PLACEHOLDER; }, { once: true });
+    img.addEventListener("error", () => {
+      if (img.closest(".certificate-slot")) {
+        img.hidden = true;
+        return;
+      }
+      img.src = photoPlaceholder;
+    }, { once: true });
   });
 
   app.querySelectorAll("[data-filter-button]").forEach(button => {
     button.addEventListener("click", () => {
-      activeFilter = button.dataset.filterButton;
-      app.querySelectorAll("[data-filter-button]").forEach(item => item.classList.toggle("active", item === button));
-      app.querySelectorAll(".folder-card").forEach(card => {
-        card.hidden = activeFilter !== "all" && card.dataset.filter !== activeFilter;
+      const filter = button.dataset.filterButton;
+      app.querySelectorAll("[data-filter-button]").forEach(item => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      app.querySelectorAll(".work-folder").forEach(card => {
+        card.hidden = filter !== "all" && card.dataset.filter !== filter;
       });
     });
   });
 
-  app.querySelectorAll("[data-skill]").forEach(button => {
+  app.querySelectorAll("[data-photo-filter]").forEach(button => {
     button.addEventListener("click", () => {
-      const description = app.querySelector("#skillDescription");
-      if (description) description.textContent = skills[Number(button.dataset.skill)].desc;
-      button.classList.toggle("selected");
+      const filter = button.dataset.photoFilter;
+      app.querySelectorAll("[data-photo-filter]").forEach(item => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      app.querySelectorAll(".glass-folder").forEach(folder => {
+        folder.hidden = filter !== "All Frames" && folder.dataset.folderCategory !== filter;
+        if (folder.hidden) {
+          folder.classList.remove("open");
+          folder.setAttribute("aria-expanded", "false");
+        }
+      });
     });
   });
 
-  app.querySelectorAll("[data-photo]").forEach(button => {
-    button.addEventListener("click", () => openPhoto(Number(button.dataset.photo)));
-  });
-
-  const copyButton = app.querySelector("[data-copy-email]");
-  if (copyButton) {
-    copyButton.addEventListener("click", async () => {
-      const feedback = app.querySelector("#copyFeedback");
-      try {
-        await navigator.clipboard.writeText(email);
-        feedback.textContent = "Copied — talk soon!";
-      } catch {
-        feedback.textContent = "Copy unavailable here — select the email above to copy it.";
+  app.querySelectorAll(".glass-folder").forEach(folder => {
+    const toggleFolder = () => {
+      const isOpen = folder.classList.toggle("open");
+      folder.setAttribute("aria-expanded", String(isOpen));
+    };
+    folder.addEventListener("click", event => {
+      if (!event.target.closest(".folder-file")) toggleFolder();
+    });
+    folder.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleFolder();
+      }
+      if (event.key === "Escape") {
+        folder.classList.remove("open");
+        folder.setAttribute("aria-expanded", "false");
       }
     });
-  }
+  });
+
+  app.querySelectorAll(".folder-file").forEach(button => {
+    button.addEventListener("click", event => {
+      event.stopPropagation();
+      openPhoto(Number(button.dataset.photo), button);
+    });
+  });
+
+  app.querySelectorAll("[data-copy-value]").forEach(button => {
+    button.addEventListener("click", async () => {
+      const tooltip = button.querySelector(".copy-tooltip");
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyValue);
+        tooltip.textContent = "Copied!";
+        button.classList.add("copied");
+      } catch {
+        tooltip.textContent = "Copy unavailable — select the text to copy.";
+      }
+      window.setTimeout(() => {
+        tooltip.textContent = "Click to copy";
+        button.classList.remove("copied");
+      }, 2200);
+    });
+  });
+
+  app.querySelectorAll("[data-topic]").forEach(button => {
+    button.addEventListener("click", () => {
+      selectedTopic = selectedTopic === button.dataset.topic ? "" : button.dataset.topic;
+      app.querySelectorAll("[data-topic]").forEach(item => {
+        const selected = item.dataset.topic === selectedTopic;
+        item.classList.toggle("selected", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      const subject = selectedTopic || "Collaboration inquiry";
+      const sendEmail = app.querySelector(".send-email");
+      sendEmail.href = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+      app.querySelector(".topic-hint").textContent = selectedTopic ? `Email subject: ${selectedTopic}` : "Choose a topic to add it to your email subject.";
+    });
+  });
 }
 
-function openPhoto(index) {
+function openPhoto(index, trigger) {
   if (!gallery[index]) return;
   activePhotoIndex = index;
   const lightbox = document.createElement("div");
-  lightbox.className = "lightbox";
+  lightbox.className = "lightbox photo-lightbox";
   lightbox.setAttribute("role", "dialog");
   lightbox.setAttribute("aria-modal", "true");
-  lightbox.innerHTML = `<button class="lightbox-close" aria-label="Close image">×</button><img class="lightbox-image"><p class="lightbox-caption"></p>`;
+  lightbox.innerHTML = `
+    <button class="lightbox-close" type="button" aria-label="Close image">×</button>
+    <button class="lightbox-step lightbox-prev" type="button" aria-label="Previous photo">←</button>
+    <figure class="lightbox-photo"><img class="lightbox-image" alt=""><figcaption class="lightbox-caption"></figcaption></figure>
+    <aside class="lightbox-notes"><span class="eyebrow">FIELD NOTES</span><h2 class="lightbox-title"></h2><p><strong>Lighting</strong><span data-note="lighting"></span></p><p><strong>Mood</strong><span data-note="mood"></span></p><p><strong>Story</strong><span data-note="story"></span></p></aside>
+    <button class="lightbox-step lightbox-next" type="button" aria-label="Next photo">→</button>`;
   document.body.append(lightbox);
   document.body.classList.add("lightbox-open");
   const image = lightbox.querySelector(".lightbox-image");
@@ -522,25 +521,35 @@ function openPhoto(index) {
     const item = gallery[activePhotoIndex];
     image.src = item.image;
     image.alt = item.title;
-    image.onerror = () => { image.onerror = null; image.src = PLACEHOLDER; };
-    caption.textContent = `${item.title} · ${item.category}, ${item.year}`;
-    lightbox.setAttribute("aria-label", item.title);
+    image.onerror = () => { image.onerror = null; image.src = photoPlaceholder; };
+    caption.textContent = `${item.title} · ${item.category}`;
+    lightbox.querySelector(".lightbox-title").textContent = item.title;
+    ["lighting", "mood", "story"].forEach(key => {
+      lightbox.querySelector(`[data-note="${key}"]`).textContent = item[key];
+    });
+    lightbox.setAttribute("aria-label", `${item.title} photo details`);
   };
   updatePhoto();
-  lightbox.querySelector("button").focus();
+  lightbox.querySelector(".lightbox-close").focus();
   const close = () => {
     lightbox.remove();
     document.body.classList.remove("lightbox-open");
     document.removeEventListener("keydown", onKeyDown);
+    trigger.focus();
+  };
+  const step = direction => {
+    activePhotoIndex = (activePhotoIndex + direction + gallery.length) % gallery.length;
+    updatePhoto();
   };
   const onKeyDown = event => {
     if (event.key === "Escape") close();
-    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-      activePhotoIndex = (activePhotoIndex + (event.key === "ArrowRight" ? 1 : -1) + gallery.length) % gallery.length;
-      updatePhoto();
-    }
+    if (event.key === "ArrowRight") step(1);
+    if (event.key === "ArrowLeft") step(-1);
   };
-  lightbox.addEventListener("click", event => { if (event.target === lightbox || event.target.closest(".lightbox-close")) close(); });
+  lightbox.querySelector(".lightbox-close").addEventListener("click", close);
+  lightbox.querySelector(".lightbox-prev").addEventListener("click", () => step(-1));
+  lightbox.querySelector(".lightbox-next").addEventListener("click", () => step(1));
+  lightbox.addEventListener("click", event => { if (event.target === lightbox) close(); });
   document.addEventListener("keydown", onKeyDown);
 }
 
@@ -549,15 +558,7 @@ menuToggle.addEventListener("click", () => {
   menuToggle.setAttribute("aria-expanded", String(isOpen));
   menuToggle.innerHTML = isOpen ? "CLOSE <span>×</span>" : "MENU <span>＋</span>";
 });
-
-nav.addEventListener("click", event => {
-  if (event.target.closest("a")) {
-    nav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.innerHTML = "MENU <span>＋</span>";
-  }
-});
-
+window.addEventListener("resize", () => updateNavigation(parseRoute().page === "project" ? "works" : parseRoute().page));
 window.addEventListener("hashchange", navigate);
 document.querySelector("#year").textContent = new Date().getFullYear();
 
@@ -570,7 +571,7 @@ function boot() {
   const status = document.querySelector("#loaderStatus");
   const previewEveryRefresh = false;
 
-  if ((!previewEveryRefresh && sessionStorage.getItem("portfolio-booted") === "yes") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if ((!previewEveryRefresh && sessionStorage.getItem("portfolio-booted") === "yes") || reduceMotion.matches) {
     loader.remove();
     document.body.classList.remove("is-booting");
     navigate();
@@ -585,19 +586,15 @@ function boot() {
     { start: 2550, end: 3000, moveUntil: 3000, from: 88, to: 100, message: "Ready." }
   ];
   const progressDuration = 3000;
-  const revealDelay = 450;
-  const curtainDuration = 800;
   const start = performance.now();
   let animationFrame;
   let dismissTimer;
   let isDismissing = false;
-
   const updateProgress = value => {
     progress.style.width = `${value}%`;
     percent.textContent = `${value}%`;
     progressTrack.setAttribute("aria-valuenow", String(value));
   };
-
   const dismiss = () => {
     if (isDismissing) return;
     isDismissing = true;
@@ -610,28 +607,19 @@ function boot() {
     window.setTimeout(() => {
       document.body.classList.remove("is-booting");
       loader.remove();
-    }, curtainDuration);
+    }, 800);
   };
-
   skip.addEventListener("click", dismiss);
-
   const tick = now => {
     const elapsed = Math.min(now - start, progressDuration);
     const stage = stages.find(item => elapsed < item.end) || stages[stages.length - 1];
     const movement = Math.min(1, (elapsed - stage.start) / (stage.moveUntil - stage.start));
     const eased = 1 - Math.pow(1 - movement, 3);
-    const value = Math.round(stage.from + (stage.to - stage.from) * eased);
-
+    updateProgress(Math.round(stage.from + (stage.to - stage.from) * eased));
     status.textContent = stage.message;
-    updateProgress(value);
-
-    if (elapsed < progressDuration) {
-      animationFrame = requestAnimationFrame(tick);
-    } else {
-      dismissTimer = window.setTimeout(dismiss, revealDelay);
-    }
+    if (elapsed < progressDuration) animationFrame = requestAnimationFrame(tick);
+    else dismissTimer = window.setTimeout(dismiss, 450);
   };
-
   animationFrame = requestAnimationFrame(tick);
 }
 

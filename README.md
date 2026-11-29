@@ -8,21 +8,22 @@ folder with any static server.
 
 The site uses hash-based client-side routes, so it works on static hosting:
 
-- `#/home` — introduction and featured work
-- `#/about` — story, education, interests, and skills
-- `#/works` — filterable experience and project cards
-- `#/project/0` through `#/project/5` — individual case studies
-- `#/playground` — creative photography
-- `#/contact` — contact details and social links
+- `#/home` — portfolio overview, Mind Compiler, and four quick-jump cards
+- `#/about` — editorial bio, experience timeline, and capability groups
+- `#/works` — filterable case-study folders
+- `#/project/0` through `#/project/3` — the four individual case studies
+- `#/playground` — filterable photography gallery and editorial lightbox
+- `#/contact` — copyable contact cards and collaboration topic selector
 
 The Home page includes the auto-playing Psychology × Computer Science
-Mind Compiler window. Its canvas animation and playback controls are isolated
-in `mind-compiler.js`; it runs only while visible and can be manually paused.
+`MIND_COMPILER.app` window. Its canvas animation and playback controls remain
+isolated in `mind-compiler.js`; it runs only while visible and can be manually
+paused. Hash route changes use an OS-style sliding navigation indicator and
+staggered page transitions.
 
 The boot animation appears once per browser session, with a timed progress
-sequence and a skippable curtain reveal. To replay it on every refresh while
-testing, set `previewEveryRefresh` to `true` in `script.js`. Gallery images open
-in a lightbox; Escape closes it, and the arrow keys move between photos.
+sequence and a skippable curtain reveal. Gallery images open in an editorial
+lightbox; Escape closes it, and the arrow keys move between photos.
 
 ## Folder structure
 
@@ -33,20 +34,21 @@ script.js
 mind-compiler.js  → Home-page three-chapter canvas animation
 assets/
   images/
-    projects/     → project visuals (1.jpeg ... 6.jpeg)
-    creative/     → photos (L1.jpeg ... L3.jpeg and P1.jpeg ... P3.jpeg)
+    projects/     → project visuals
+    creative/     → original photography source files
+  photography/    → gallery frames (frame-01.jpeg ... frame-06.jpeg)
+  certificates/   → optional published-work certificate images
 ```
 
 ## Updating content
 
-- **Projects and case studies** — edit the `projects` array near the top of
-  `script.js`. Each entry supplies its own card and detail page.
-- **Gallery** — edit the `gallery` array in `script.js` and keep image paths
-  relative to the project root.
-- **Skills, interests, process, and timeline** — edit the matching arrays in
+- **Case studies** — edit the `projects` array near the top of `script.js`.
+  Published-work certificate frames are configured in its `books` entries.
+- **Photography** — replace the images in `assets/photography/` or edit the
+  `gallery` array and its lighting, mood, and story notes in `script.js`.
+- **About content** — edit the `experiences` and `capabilities` arrays in
   `script.js`.
-- **Contact details and social links** — update `email` and the social URLs in
-  `script.js`.
+- **Contact details** — edit `email` and `contactItems` in `script.js`.
 - **Name, navigation, and footer** — update the shared shell in `index.html`.
 - **Mind Compiler animation** — update chapter copy in `mind-compiler.js` and
   component presentation in the `mind-compiler` styles in `style.css`.
