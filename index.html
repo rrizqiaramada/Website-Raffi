@@ -3,45 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f9f8f6">
+  <meta name="theme-color" content="#06141B">
+  <meta name="color-scheme" content="dark">
   <title>Muhammad Raffi Rizqiaramada — Digital Psychology</title>
   <meta name="description" content="Portfolio of Muhammad Raffi Rizqiaramada, Digital Psychology student at BINUS University. Exploring human behavior, technology, and digital experience.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600;700&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="is-booting">
-  <div class="loader" id="loader" aria-label="Loading portfolio">
-    <div class="loader-window">
-      <div class="loader-title"><span class="window-dots"><i></i><i></i><i></i></span> RAFFI_OS / STARTUP</div>
-      <p class="loader-status" id="loaderStatus" aria-live="polite" aria-atomic="true">Booting workspace...</p>
-      <div class="progress-track" role="progressbar" aria-label="Portfolio loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="loaderProgress"></span></div>
-      <span class="loader-percent" id="loaderPercent">0%</span>
+  <div class="atmosphere" aria-hidden="true"></div>
+
+  <!-- Atmospheric boot curtain -->
+  <div class="loader" id="loader" role="status" aria-label="Loading portfolio">
+    <div class="loader-glow" aria-hidden="true"></div>
+    <div class="loader-guides" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="loader-top">
+      <span class="brand loader-brand">
+        <span class="brand-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5v19M2.5 12h19M6.2 6.2l11.6 11.6M17.8 6.2 6.2 17.8"/></svg></span>
+        Raffi<span class="brand-dot">.</span>
+      </span>
+      <span class="mono">Portfolio — 2026</span>
     </div>
-    <button class="loader-skip" id="loaderSkip" type="button">Skip <span aria-hidden="true">→</span></button>
+    <div class="loader-center">
+      <span class="loader-count"><span id="loaderPercent">00</span><span class="loader-unit">%</span></span>
+    </div>
+    <div class="loader-bottom">
+      <div class="loader-row">
+        <span class="loader-status mono" id="loaderStatus" aria-live="polite" aria-atomic="true">INITIALIZING INTERFACE</span>
+        <span class="mono loader-tag">Digital Psychology × Technology</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Portfolio loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="loaderProgress"></span></div>
+    </div>
+    <button class="loader-skip" id="loaderSkip" type="button">Skip <span class="action-badge sm" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></button>
   </div>
 
-  <header class="window-bar">
-    <a class="brand-mark" href="#/home" aria-label="Raffi home">RR<span>®</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Open navigation">MENU <span>＋</span></button>
-    <nav class="window-nav" id="windowNav" aria-label="Main navigation">
-      <span class="active-indicator" aria-hidden="true"></span>
-      <a href="#/home" data-route="home">HOME</a>
-      <a href="#/about" data-route="about">ABOUT</a>
-      <a href="#/works" data-route="works">WORKS</a>
-      <a href="#/playground" data-route="playground">PLAYGROUND</a>
-      <a href="#/contact" data-route="contact">CONTACT <span aria-hidden="true">↗</span></a>
-    </nav>
-    <div class="window-controls" aria-hidden="true"><i></i><i></i><i></i></div>
+  <!-- Floating glass header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#/home" aria-label="Raffi — home">
+        <span class="brand-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5v19M2.5 12h19M6.2 6.2l11.6 11.6M17.8 6.2 6.2 17.8"/></svg></span>
+        Raffi<span class="brand-dot">.</span>
+      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a href="#/home" data-route="home">Home</a>
+        <a href="#/about" data-route="about">About</a>
+        <a href="#/works" data-route="works">Works</a>
+        <a href="#/photography" data-route="photography">Photography</a>
+        <a href="#/contact" data-route="contact">Contact</a>
+      </nav>
+      <div class="header-right">
+        <a class="info-pill status-pill" href="#/contact"><i class="dot" aria-hidden="true"></i><span>Open to Collab</span></a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open navigation"><span class="menu-lines" aria-hidden="true"><i></i><i></i></span></button>
+      </div>
+    </div>
   </header>
 
   <main id="app" class="page-shell" tabindex="-1"></main>
 
-  <footer class="site-footer">
-    <a class="footer-monogram" href="#/home">RR®</a>
-    <span>Muhammad Raffi Rizqiaramada · Digital Psychology @ BINUS University</span>
-    <span>Made with curiosity © <b id="year"></b></span>
+  <footer class="slide site-footer">
+    <div class="frame footer-frame">
+      <span class="cross tl" aria-hidden="true"></span><span class="cross tr" aria-hidden="true"></span>
+      <a class="brand" href="#/home">
+        <span class="brand-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5v19M2.5 12h19M6.2 6.2l11.6 11.6M17.8 6.2 6.2 17.8"/></svg></span>
+        Raffi<span class="brand-dot">.</span>
+      </a>
+      <span class="footer-text">Muhammad Raffi Rizqiaramada · Digital Psychology @ BINUS University</span>
+      <span class="mono">© <b id="year"></b> — Made with curiosity</span>
+    </div>
   </footer>
 
   <script src="mind-compiler.js"></script>
