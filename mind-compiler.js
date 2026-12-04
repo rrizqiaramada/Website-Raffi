@@ -10,7 +10,7 @@
   const PRIMARY = "#CCD0CF";
   const FOCAL = "#FFFFFF";
   const HAIR = "rgba(204, 208, 207, 0.32)";
-  const MONO = "'JetBrains Mono', ui-monospace, monospace";
+  const MONO = "'IBM Plex Mono', ui-monospace, monospace";
 
   const chapters = [
     {

@@ -72,10 +72,82 @@ const experiences = [
 ];
 
 const capabilities = [
-  { title: "Digital Psychology & HCI", icon: "M12 4a5 5 0 0 0-5 5c0 2 1 3 2 4v3h6v-3c1-1 2-2 2-4a5 5 0 0 0-5-5ZM10 19h4", items: ["Human behavior", "Digital experience", "Human-computer interaction"] },
-  { title: "Web & Interactive Tech", icon: "M8 8 4 12l4 4M16 8l4 4-4 4M13.5 5l-3 14", items: ["HTML · CSS · JavaScript", "Interactive interfaces", "Canvas animation"] },
-  { title: "Visual Media & Photography", icon: "M4 8h3l2-2h6l2 2h3v11H4ZM12 16.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z", items: ["Portraiture & studio lighting", "Visual storytelling", "Photo editing"] },
-  { title: "Creative Writing & Public Comms", icon: "M5 19h4L19 9l-4-4L5 15v4ZM13 7l4 4", items: ["Published writing", "Workshop hosting", "Campus communication"] }
+  {
+    label: "Digital Psychology & HCI",
+    meta: "01 / CAPABILITY",
+    seed: 11,
+    art: {
+      style: "marble",
+      colors: ["#06141B", "#11212D", "#253745", "#4A5C6A", "#9BA8AB", "#CCD0CF"],
+      scale: 0.68,
+      warp: 3.2,
+      angle: -0.45,
+      gloss: 0.42,
+      veins: 0.45
+    },
+    files: [
+      { name: "Human Behavior", meta: "Research" },
+      { name: "Digital Experience", meta: "UX Strategy" },
+      { name: "Human-Computer Interaction", meta: "HCI Lab" }
+    ]
+  },
+  {
+    label: "Web & Interactive Tech",
+    meta: "02 / CAPABILITY",
+    seed: 29,
+    art: {
+      style: "streak",
+      colors: ["#06141B", "#11212D", "#253745", "#4A5C6A", "#9BA8AB", "#253745", "#CCD0CF"],
+      scale: 0.72,
+      warp: 1.65,
+      angle: -0.58,
+      gloss: 0.30,
+      veins: 0
+    },
+    files: [
+      { name: "HTML · CSS · JS", meta: "Frontend" },
+      { name: "Interactive Interfaces", meta: "UI Motion" },
+      { name: "Canvas Animation", meta: "2D Graphics" }
+    ]
+  },
+  {
+    label: "Visual Media & Photography",
+    meta: "03 / CAPABILITY",
+    seed: 47,
+    art: {
+      style: "marble",
+      colors: ["#06141B", "#253745", "#11212D", "#4A5C6A", "#CCD0CF", "#9BA8AB"],
+      scale: 0.62,
+      warp: 3.5,
+      angle: 0.78,
+      gloss: 0.48,
+      veins: 0.35
+    },
+    files: [
+      { name: "Portraiture & Lighting", meta: "Studio" },
+      { name: "Visual Storytelling", meta: "Direction" },
+      { name: "Photo Editing", meta: "Post-Prod" }
+    ]
+  },
+  {
+    label: "Creative Writing & Comms",
+    meta: "04 / CAPABILITY",
+    seed: 73,
+    art: {
+      style: "streak",
+      colors: ["#11212D", "#06141B", "#253745", "#4A5C6A", "#9BA8AB", "#CCD0CF"],
+      scale: 0.66,
+      warp: 1.9,
+      angle: 0.42,
+      gloss: 0.28,
+      veins: 0.15
+    },
+    files: [
+      { name: "Published Writing", meta: "Anthologies" },
+      { name: "Workshop Hosting", meta: "GSA '26" },
+      { name: "Campus Communication", meta: "BINUS" }
+    ]
+  }
 ];
 
 const gallery = [
@@ -172,39 +244,41 @@ function heroSlide() {
         <div class="hero-glow" aria-hidden="true"></div>
         <h1 class="hero-title" id="heroTitle" data-enter="1"><span>MUHAMMAD RAFFI</span><span>RIZQIARAMADA</span></h1>
 
-        <div class="hero-visual" data-enter="2" aria-hidden="true">
-          <div class="glass-stack">
-            <div class="pane pane-back"></div>
-            <div class="pane pane-mid"></div>
-            <div class="pane pane-front">
-              <div class="pane-row"><span class="pane-label"><i class="dot"></i>Human signal</span><span class="mono">RR / 26</span></div>
-              <svg class="pane-wave" viewBox="0 0 200 60" preserveAspectRatio="none">
-                <defs><linearGradient id="paneWaveFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CCD0CF" stop-opacity=".22"/><stop offset="1" stop-color="#CCD0CF" stop-opacity="0"/></linearGradient></defs>
-                <path class="wave-fill" d="M0 50 C 28 48, 40 22, 68 30 S 108 54, 130 36 S 168 8, 200 12 L200 60 L0 60 Z"/>
-                <path class="wave-line" vector-effect="non-scaling-stroke" d="M0 50 C 28 48, 40 22, 68 30 S 108 54, 130 36 S 168 8, 200 12"/>
-              </svg>
-              <div class="pane-row"><strong>Psychology × Tech</strong><span class="mono">Bandung, ID</span></div>
+        <div class="hero-grid">
+          <div class="hero-left" data-enter="2">
+            <p>Digital Psychology student at BINUS University @Bandung — exploring the space between human behavior, technology, and digital experiences.</p>
+            <div class="hero-actions">${actionLink("Explore Work", "#/works")}<a class="text-link" href="#/about">About me</a></div>
+          </div>
+
+          <div class="hero-visual" data-enter="3" aria-hidden="true">
+            <div class="glass-stack">
+              <div class="pane pane-back"></div>
+              <div class="pane pane-mid"></div>
+              <div class="pane pane-front">
+                <div class="pane-row"><span class="pane-label"><i class="dot"></i>Human signal</span><span class="mono">RR / 26</span></div>
+                <svg class="pane-wave" viewBox="0 0 200 60" preserveAspectRatio="none">
+                  <defs><linearGradient id="paneWaveFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CCD0CF" stop-opacity=".22"/><stop offset="1" stop-color="#CCD0CF" stop-opacity="0"/></linearGradient></defs>
+                  <path class="wave-fill" d="M0 50 C 28 48, 40 22, 68 30 S 108 54, 130 36 S 168 8, 200 12 L200 60 L0 60 Z"/>
+                  <path class="wave-line" vector-effect="non-scaling-stroke" d="M0 50 C 28 48, 40 22, 68 30 S 108 54, 130 36 S 168 8, 200 12"/>
+                </svg>
+                <div class="pane-row"><strong>Psychology × Tech</strong><span class="mono">Bandung, ID</span></div>
+              </div>
             </div>
+            <div class="hero-floor"></div>
           </div>
-          <div class="hero-floor"></div>
-        </div>
 
-        <div class="hero-left" data-enter="3">
-          <p>Digital Psychology student at BINUS University @Bandung — exploring the space between human behavior, technology, and digital experiences.</p>
-          <div class="hero-actions">${actionLink("Explore Work", "#/works")}<a class="text-link" href="#/about">About me</a></div>
+          <aside class="hero-right" data-enter="4" aria-label="Highlights">
+            <div class="hero-metrics">
+              <div class="metric"><span class="metric-bar" aria-hidden="true"></span><div><span class="metric-value">B29</span><span class="metric-label">Digital Psychology<br>BINUS University @Bandung</span></div></div>
+              <div class="metric-dot"><i class="dot live" aria-hidden="true"></i><span>Google Student Ambassador '26</span></div>
+            </div>
+            <figure class="portrait-vignette tint">
+              <span class="backlight" aria-hidden="true"></span>
+              <img src="assets/photography/frame-03.jpeg" alt="Studio portrait photographed by Raffi" loading="eager">
+              <figcaption class="mono">Behind the lens</figcaption>
+            </figure>
+          </aside>
         </div>
-
-        <aside class="hero-right" data-enter="4" aria-label="Highlights">
-          <div class="hero-metrics">
-            <div class="metric"><span class="metric-bar" aria-hidden="true"></span><div><span class="metric-value">B29</span><span class="metric-label">Digital Psychology<br>BINUS University @Bandung</span></div></div>
-            <div class="metric-dot"><i class="dot live" aria-hidden="true"></i><span>Google Student Ambassador '26</span></div>
-          </div>
-          <figure class="portrait-vignette tint">
-            <span class="backlight" aria-hidden="true"></span>
-            <img src="assets/photography/frame-03.jpeg" alt="Studio portrait photographed by Raffi" loading="eager">
-            <figcaption class="mono">Behind the lens</figcaption>
-          </figure>
-        </aside>
 
         <div class="hero-foot" data-enter="4"><span class="mono">Portfolio — 2026</span><span class="mono scroll-cue">Scroll to explore</span></div>
       </div>
@@ -266,7 +340,7 @@ function mindSlide() {
       <div class="frame">
         ${crosses()}
         <div class="section-head reveal">
-          <div>${pill("Psychology × Computer Science")}<h2 class="split" id="mindTitle">Where <b>human signals</b> compile into <b>thoughtful systems.</b></h2></div>
+          <div>${pill("Psychology × Computer Science")}<h2 class="split" id="mindTitle">Where <b>human signals</b> compile into <em>thoughtful</em> <b>systems.</b></h2></div>
           <div>
             <p class="section-note">Three short chapters — empathy, perception, and curiosity — showing how understanding people becomes the logic behind good digital experiences.</p>
           </div>
@@ -282,7 +356,7 @@ function pillarsSlide() {
       <div class="frame">
         ${crosses()}
         <div class="section-head reveal">
-          <div>${pill("Key pillars")}<h2 class="split" id="pillarsTitle">A few <b>starting points</b> to explore.</h2></div>
+          <div>${pill("Key pillars")}<h2 class="split" id="pillarsTitle">A few <em>starting points</em> to <b>explore.</b></h2></div>
           <p class="section-note">Community, writing, photography, and the web — each pillar opens straight into its own story.</p>
         </div>
         <div class="pillar-grid">
@@ -306,20 +380,23 @@ function closingSlide() {
       <div class="frame closing-frame">
         ${crosses()}
         <div class="closing-glow" aria-hidden="true"></div>
-        <span class="guide-h" style="top:30%" aria-hidden="true"></span>
-        <span class="guide-v" style="left:22%" aria-hidden="true"></span>
-        <span class="guide-v" style="right:22%" aria-hidden="true"></span>
-        <span class="cross" style="top:calc(30% - 5px);left:calc(22% - 5px)" aria-hidden="true"></span>
-        <span class="cross" style="top:calc(30% - 5px);right:calc(22% - 5px)" aria-hidden="true"></span>
+        <span class="guide-h" style="top:12%" aria-hidden="true"></span>
+        <span class="guide-h" style="bottom:12%" aria-hidden="true"></span>
+        <span class="guide-v" style="left:10%" aria-hidden="true"></span>
+        <span class="guide-v" style="right:10%" aria-hidden="true"></span>
+        <span class="cross" style="top:calc(12% - 5px);left:calc(10% - 5px)" aria-hidden="true"></span>
+        <span class="cross" style="top:calc(12% - 5px);right:calc(10% - 5px)" aria-hidden="true"></span>
+        <span class="cross" style="bottom:calc(12% - 5px);left:calc(10% - 5px)" aria-hidden="true"></span>
+        <span class="cross" style="bottom:calc(12% - 5px);right:calc(10% - 5px)" aria-hidden="true"></span>
         <div class="closing-inner reveal">
           <span class="mono">Closing statement</span>
-          <h2 class="split" id="closingTitle"><b>Building</b> thoughtful <b>digital experiences.</b></h2>
+          <h2 class="split" id="closingTitle"><b>Building</b> <em>thoughtful</em> <b>digital experiences.</b></h2>
           <p>Grounded in psychology, shaped by technology, and told through visual storytelling.</p>
-          ${actionLink("Get in touch", "#/contact")}
-          <div class="float-layer">
-            ${pill("Key focus · Human-centered tech", "float-a")}
-            ${linkPill("Let's connect", "#/contact", "float-b")}
+          <div class="closing-pills">
+            ${pill("Key focus · Human-centered tech")}
+            ${linkPill("Let's connect", "#/contact")}
           </div>
+          ${actionLink("Get in touch", "#/contact")}
         </div>
       </div>
     </section>`;
@@ -332,7 +409,7 @@ function homePage() {
 /* ---------- ABOUT ---------- */
 function aboutPage() {
   return `
-    ${pageHead("About", "Exploring <b>human behavior</b> and <b>digital experiences.</b>", "People, patterns, and the things in between — a Digital Psychology student who builds, photographs, and writes.")}
+    ${pageHead("About", "Exploring <em>human behavior</em> and <b>digital experiences.</b>", "People, patterns, and the things in between — a Digital Psychology student who builds, photographs, and writes.")}
     <section class="slide" aria-label="Profile">
       <div class="frame">
         ${crosses()}
@@ -357,7 +434,7 @@ function aboutPage() {
       <div class="frame">
         ${crosses()}
         <div class="section-head reveal">
-          <div>${pill("Experience")}<h2 class="split" id="timelineTitle">Where I've been <b>showing up.</b></h2></div>
+          <div>${pill("Experience")}<h2 class="split" id="timelineTitle">Where I've been <em>showing up.</em></h2></div>
           <p class="section-note">Community, campus, studio, and print — a timeline of the roles that shape how I work.</p>
         </div>
         <div class="timeline">
@@ -376,17 +453,12 @@ function aboutPage() {
       <div class="frame">
         ${crosses()}
         <div class="section-head reveal">
-          <div>${pill("Capabilities")}<h2 class="split" id="capTitle">A flexible <b>toolkit.</b></h2></div>
+          <div>${pill("Capabilities")}<h2 class="split" id="capTitle">A flexible <em>toolkit.</em></h2></div>
           <p class="section-note">Four disciplines that keep crossing paths in everything I make.</p>
         </div>
-        <div class="capability-grid">
-          ${capabilities.map((group, i) => `
-            <article class="capability-card glass reveal d${i % 4}">
-              <span class="capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${group.icon}"/></svg></span>
-              <span class="mono">${pad(i + 1)} / Capability</span>
-              <h3>${group.title}</h3>
-              <ul>${group.items.map(item => `<li>${item}</li>`).join("")}</ul>
-            </article>`).join("")}
+        <div class="toolkit-wrap">
+          <div class="toolkit-grid" data-glass-folders></div>
+          <p class="toolkit-hint mono">HOVER TO PEEK · CLICK FOLDER TO EXPAND SKILLS</p>
         </div>
       </div>
     </section>`;
@@ -412,7 +484,7 @@ function projectCard(project) {
 
 function worksPage() {
   return `
-    ${pageHead("Works", "Selected <b>work</b> &amp; <b>experience.</b>", "Four case studies across community, writing, and the web — each with its own story.")}
+    ${pageHead("Works", "Selected <b>work</b> &amp; <em>experience.</em>", "Four case studies across community, writing, and the web — each with its own story.")}
     <section class="slide" aria-label="Projects">
       <div class="frame">
         ${crosses()}
@@ -445,7 +517,7 @@ function detailPage(index) {
       <div class="frame">
         ${crosses()}
         <div class="section-head reveal">
-          <div>${pill("Printed & registered")}<h2 class="split" id="pubTitle">Two <b>selected works.</b></h2></div>
+          <div>${pill("Printed & registered")}<h2 class="split" id="pubTitle">Two <em>selected works.</em></h2></div>
           <p class="section-note">Both anthologies were published by Penerbit Halo Adil Sejahtera with HPSBN registration.</p>
         </div>
         <div class="publication-grid">
@@ -483,7 +555,7 @@ function detailPage(index) {
         <figure class="detail-visual glass reveal"><div class="tint"><img src="${project.image}" alt="${project.title}" loading="lazy"></div></figure>
         <section class="detail-story reveal">
           <span class="mono">The story</span>
-          <div><h2 class="split">What this <b>work means.</b></h2><p>${project.overview}</p></div>
+          <div><h2 class="split">What this <em>work means.</em></h2><p>${project.overview}</p></div>
         </section>
       </div>
     </section>
@@ -513,7 +585,7 @@ function photoTile(item, i) {
 
 function photographyPage() {
   return `
-    ${pageHead("Creative Photography · 2024–Now", "Composition, <b>light,</b> and <b>mood.</b>", "Dedicated to the art of visual storytelling through composition, precise lighting control, and mood curation — from commercial studio setups and portraiture to candid frames.")}
+    ${pageHead("Creative Photography · 2024–Now", "Composition, <em>light,</em> and <b>mood.</b>", "Dedicated to the art of visual storytelling through composition, precise lighting control, and mood curation — from commercial studio setups and portraiture to candid frames.")}
     <section class="slide" aria-label="Photography darkroom">
       <div class="frame">
         ${crosses()}
@@ -534,14 +606,14 @@ function contactPage() {
       <div class="frame contact-frame">
         ${crosses()}
         <div class="closing-glow" style="top:24%" aria-hidden="true"></div>
-        <span class="guide-h" style="top:22%" aria-hidden="true"></span>
-        <span class="guide-v" style="left:16%;bottom:52%" aria-hidden="true"></span>
-        <span class="guide-v" style="right:16%;bottom:52%" aria-hidden="true"></span>
-        <span class="cross" style="top:calc(22% - 5px);left:calc(16% - 5px)" aria-hidden="true"></span>
-        <span class="cross" style="top:calc(22% - 5px);right:calc(16% - 5px)" aria-hidden="true"></span>
+        <span class="guide-h" style="top:10%" aria-hidden="true"></span>
+        <span class="guide-v" style="left:10%;bottom:54%" aria-hidden="true"></span>
+        <span class="guide-v" style="right:10%;bottom:54%" aria-hidden="true"></span>
+        <span class="cross" style="top:calc(10% - 5px);left:calc(10% - 5px)" aria-hidden="true"></span>
+        <span class="cross" style="top:calc(10% - 5px);right:calc(10% - 5px)" aria-hidden="true"></span>
         <header class="contact-hero">
           ${pill("Contact · Open to collaborate")}
-          <h1 class="split" id="contactTitle"><b>Let's create</b> something impactful <b>together.</b></h1>
+          <h1 class="split" id="contactTitle"><b>Let's create</b> something <em>impactful</em> <b>together.</b></h1>
           <p>Open for creative collaborations, tech community initiatives, visual media production, and digital psychology discussions.</p>
         </header>
         <div class="contact-layout">
@@ -556,7 +628,7 @@ function contactPage() {
           </div>
           <section class="topic-panel glass reveal d1" aria-labelledby="topicTitle">
             <span class="mono">A good place to start</span>
-            <h2 class="split" id="topicTitle">What are we <b>building?</b></h2>
+            <h2 class="split" id="topicTitle">What are we <em>building?</em></h2>
             <div class="topic-tags" role="group" aria-label="Choose a collaboration topic">
               ${topics.map(topic => `<button type="button" class="topic-tag" data-topic="${topic}" aria-pressed="false">${topic}</button>`).join("")}
             </div>
@@ -574,7 +646,7 @@ function notFoundPage() {
       <div class="frame not-found">
         ${crosses()}
         ${pill("404 · Signal lost")}
-        <h1 class="split"><b>Oops.</b> Nothing here.</h1>
+        <h1 class="split"><em>Oops.</em> <b>Nothing here.</b></h1>
         ${actionLink("Back home", "#/home")}
       </div>
     </section>`;
@@ -634,6 +706,7 @@ function navigate() {
   window.clearTimeout(enterTimer);
   navigationTimer = window.setTimeout(() => {
     if (window.destroyMindCompiler) window.destroyMindCompiler();
+    if (window.destroyGlassFolders) window.destroyGlassFolders();
     window.scrollTo({ top: 0, behavior: "auto" });
     app.innerHTML = renderer();
     app.classList.remove("page-leaving");
@@ -674,6 +747,9 @@ function setPressed(buttons, selected) {
 function bindPageInteractions() {
   const mindCompiler = app.querySelector("[data-mind-compiler]");
   if (mindCompiler && window.initMindCompiler) window.initMindCompiler(mindCompiler);
+
+  const folderMount = app.querySelector("[data-glass-folders]");
+  if (folderMount && window.mountGlassFolders) window.mountGlassFolders(folderMount, capabilities);
 
   app.querySelectorAll("img").forEach(img => {
     img.addEventListener("error", () => {
