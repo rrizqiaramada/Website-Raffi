@@ -687,7 +687,7 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
       defaultOpen = false,
       onOpenChange,
       onFileSelect,
-      width: targetWidth = 304,
+      width: targetWidth = 400,
       appear = true,
       appearDelay = 0,
       className = ""
@@ -723,7 +723,7 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
     applySize(targetWidth);
 
     const kInitial = targetWidth / W;
-    const density = Math.min(1.5, Math.max(1, window.devicePixelRatio || 1)) * kInitial;
+    const density = Math.min(2, Math.max(1, window.devicePixelRatio || 1)) * kInitial;
 
     const tilt = document.createElement("div");
     tilt.className = "gf-tilt";
@@ -1024,7 +1024,10 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
       el: root,
       resizeToCell(cellWidth) {
         if (!cellWidth) return;
-        const safeWidth = Math.min(targetWidth, Math.max(232, Math.floor(cellWidth - 36)));
+        const vw = window.innerWidth || cellWidth;
+        const bpMax = vw >= 1024 ? targetWidth : vw >= 780 ? Math.min(targetWidth, 340) : Math.min(320, vw - 48);
+        const gutter = vw < 780 ? 28 : 40;
+        const safeWidth = Math.max(232, Math.floor(Math.min(bpMax, cellWidth - gutter)));
         if (safeWidth !== currentWidth) applySize(safeWidth);
       },
       dispose() {
@@ -1044,7 +1047,7 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
       const instance = createGlassFolder({
         tone: "dark",
         action: "none",
-        width: 304,
+        width: 400,
         appear: true,
         appearDelay: index * 90,
         ...cfg

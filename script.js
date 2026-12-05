@@ -255,13 +255,15 @@ function heroSlide() {
               <div class="pane pane-back"></div>
               <div class="pane pane-mid"></div>
               <div class="pane pane-front">
-                <div class="pane-row"><span class="pane-label"><i class="dot"></i>Human signal</span><span class="mono">RR / 26</span></div>
-                <svg class="pane-wave" viewBox="0 0 200 60" preserveAspectRatio="none">
-                  <defs><linearGradient id="paneWaveFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CCD0CF" stop-opacity=".22"/><stop offset="1" stop-color="#CCD0CF" stop-opacity="0"/></linearGradient></defs>
-                  <path class="wave-fill" d="M0 50 C 28 48, 40 22, 68 30 S 108 54, 130 36 S 168 8, 200 12 L200 60 L0 60 Z"/>
-                  <path class="wave-line" vector-effect="non-scaling-stroke" d="M0 50 C 28 48, 40 22, 68 30 S 108 54, 130 36 S 168 8, 200 12"/>
-                </svg>
-                <div class="pane-row"><strong>Psychology × Tech</strong><span class="mono">Bandung, ID</span></div>
+                <div class="pane-content">
+                  <div class="pane-row"><span class="pane-label"><i class="dot"></i>Human signal</span><span class="mono">RR / 26</span></div>
+                  <svg class="pane-wave" viewBox="0 0 200 60" preserveAspectRatio="none">
+                    <defs><linearGradient id="paneWaveFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CCD0CF" stop-opacity=".22"/><stop offset="1" stop-color="#CCD0CF" stop-opacity="0"/></linearGradient></defs>
+                    <path class="wave-fill" d="M0 50 C 28 48, 40 22, 68 30 S 108 54, 130 36 S 168 8, 200 12 L200 60 L0 60 Z"/>
+                    <path class="wave-line" vector-effect="non-scaling-stroke" d="M0 50 C 28 48, 40 22, 68 30 S 108 54, 130 36 S 168 8, 200 12"/>
+                  </svg>
+                  <div class="pane-row"><strong>Psychology × Tech</strong><span class="mono">Bandung, ID</span></div>
+                </div>
               </div>
             </div>
             <div class="hero-floor"></div>
