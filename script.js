@@ -238,35 +238,33 @@ function pageHead(kicker, titleHTML, note = "", level = "h1") {
 /* ---------- HOME ---------- */
 function heroSlide() {
   return `
-    <section class="slide hero" aria-labelledby="heroTitle">
+    <section class="slide hero" data-hero-root aria-labelledby="heroTitle">
       <div class="frame hero-frame">
         ${crosses()}
         <div class="hero-glow" aria-hidden="true"></div>
         <h1 class="hero-title" id="heroTitle" data-enter="1"><span>MUHAMMAD RAFFI</span><span>RIZQIARAMADA</span></h1>
 
-        <div class="hero-grid">
+        <div class="hero-grid" data-hero-grid>
+          <div class="hero-spotlight" data-hero-spotlight aria-hidden="true"></div>
+
           <div class="hero-left" data-enter="2">
             <p>Digital Psychology student at BINUS University @Bandung — exploring the space between human behavior, technology, and digital experiences.</p>
             <div class="hero-actions">${actionLink("Explore Work", "#/works")}<a class="text-link" href="#/about">About me</a></div>
           </div>
 
-          <div class="hero-visual" data-enter="3" aria-hidden="true">
-            <div class="glass-stack">
-              <div class="pane pane-back"></div>
-              <div class="pane pane-mid"></div>
-              <div class="pane pane-front">
-                <div class="pane-content">
-                  <div class="pane-row"><span class="pane-label"><i class="dot"></i>Human signal</span><span class="mono">RR / 26</span></div>
-                  <svg class="pane-wave" viewBox="0 0 200 60" preserveAspectRatio="none">
-                    <defs><linearGradient id="paneWaveFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CCD0CF" stop-opacity=".22"/><stop offset="1" stop-color="#CCD0CF" stop-opacity="0"/></linearGradient></defs>
-                    <path class="wave-fill" d="M0 50 C 28 48, 40 22, 68 30 S 108 54, 130 36 S 168 8, 200 12 L200 60 L0 60 Z"/>
-                    <path class="wave-line" vector-effect="non-scaling-stroke" d="M0 50 C 28 48, 40 22, 68 30 S 108 54, 130 36 S 168 8, 200 12"/>
-                  </svg>
-                  <div class="pane-row"><strong>Psychology × Tech</strong><span class="mono">Bandung, ID</span></div>
-                </div>
-              </div>
+          <div class="hero-visual" data-enter="3">
+            <div class="robot-ambient" aria-hidden="true"></div>
+            <div class="robot-loader" data-robot-loader aria-hidden="true">
+              <span class="robot-ring"></span>
+              <span class="mono">INITIALIZING 3D...</span>
             </div>
-            <div class="hero-floor"></div>
+            <div class="robot-stage" data-robot-stage>
+              <canvas data-spline-canvas aria-label="Interactive 3D robot following your cursor"></canvas>
+            </div>
+            <div class="robot-fallback" data-robot-fallback hidden aria-hidden="true">
+              <span class="brand-glyph">${ICON.glyph}</span>
+              <span class="mono">3D VIEWPORT</span>
+            </div>
           </div>
 
           <aside class="hero-right" data-enter="4" aria-label="Highlights">
@@ -280,6 +278,12 @@ function heroSlide() {
               <figcaption class="mono">Behind the lens</figcaption>
             </figure>
           </aside>
+        </div>
+
+        <div class="hero-mist" aria-hidden="true">
+          <span class="mist-puff mist-puff-1"></span>
+          <span class="mist-puff mist-puff-2"></span>
+          <span class="mist-puff mist-puff-3"></span>
         </div>
 
         <div class="hero-foot" data-enter="4"><span class="mono">Portfolio — 2026</span><span class="mono scroll-cue">Scroll to explore</span></div>
@@ -707,6 +711,7 @@ function navigate() {
   window.clearTimeout(navigationTimer);
   window.clearTimeout(enterTimer);
   navigationTimer = window.setTimeout(() => {
+    if (window.destroyHeroRobot) window.destroyHeroRobot();
     if (window.destroyMindCompiler) window.destroyMindCompiler();
     if (window.destroyGlassFolders) window.destroyGlassFolders();
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -747,6 +752,9 @@ function setPressed(buttons, selected) {
 }
 
 function bindPageInteractions() {
+  const heroRoot = app.querySelector("[data-hero-root]");
+  if (heroRoot && window.initHeroRobot) window.initHeroRobot(heroRoot);
+
   const mindCompiler = app.querySelector("[data-mind-compiler]");
   if (mindCompiler && window.initMindCompiler) window.initMindCompiler(mindCompiler);
 
