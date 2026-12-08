@@ -15,27 +15,10 @@
 <body class="is-booting">
   <div class="atmosphere" aria-hidden="true"></div>
 
-  <!-- Atmospheric boot curtain -->
+  <!-- Fiber-optic light ignition preloader -->
   <div class="loader" id="loader" role="status" aria-label="Loading portfolio">
-    <div class="loader-glow" aria-hidden="true"></div>
-    <div class="loader-guides" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="loader-top">
-      <span class="brand loader-brand">
-        <span class="brand-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5v19M2.5 12h19M6.2 6.2l11.6 11.6M17.8 6.2 6.2 17.8"/></svg></span>
-        Raffi<span class="brand-dot">.</span>
-      </span>
-      <span class="mono">Portfolio — 2026</span>
-    </div>
-    <div class="loader-center">
-      <span class="loader-count"><span id="loaderPercent">00</span><span class="loader-unit">%</span></span>
-    </div>
-    <div class="loader-bottom">
-      <div class="loader-row">
-        <span class="loader-status mono" id="loaderStatus" aria-live="polite" aria-atomic="true">INITIALIZING INTERFACE</span>
-        <span class="mono loader-tag">Digital Psychology × Technology</span>
-      </div>
-      <div class="progress-track" role="progressbar" aria-label="Portfolio loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="loaderProgress"></span></div>
-    </div>
+    <canvas class="fiber-canvas" data-fiber-canvas aria-hidden="true"></canvas>
+    <span class="visually-hidden" id="loaderStatus">Bringing ideas to light</span>
     <button class="loader-skip" id="loaderSkip" type="button">Skip <span class="action-badge sm" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></button>
   </div>
 
@@ -75,6 +58,7 @@
     </div>
   </footer>
 
+  <script src="preloader-fiber.js"></script>
   <script src="mind-compiler.js"></script>
   <script src="glass-folder.js"></script>
   <script src="hero-robot.js"></script>

@@ -756,7 +756,11 @@ function setPressed(buttons, selected) {
 
 function bindPageInteractions() {
   const heroRoot = app.querySelector("[data-hero-root]");
-  if (heroRoot && window.initHeroRobot) window.initHeroRobot(heroRoot);
+  const preloaderBusy =
+    typeof window.isFiberPreloaderActive === "function" && window.isFiberPreloaderActive();
+  if (heroRoot && window.initHeroRobot && !preloaderBusy) {
+    window.initHeroRobot(heroRoot);
+  }
 
   const mindCompiler = app.querySelector("[data-mind-compiler]");
   if (mindCompiler && window.initMindCompiler) window.initMindCompiler(mindCompiler);
@@ -943,68 +947,45 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => posi
 document.querySelector("#year").textContent = new Date().getFullYear();
 
 /* =========================================================================
-   Boot curtain
+   Boot curtain — dedicated 60fps fiber-optic intro + deferred Spline init
    ========================================================================= */
+function mountDeferredHeroRobot() {
+  const heroRoot = app.querySelector("[data-hero-root]");
+  if (heroRoot && window.initHeroRobot) window.initHeroRobot(heroRoot);
+}
+
 function boot() {
-  const loader = document.querySelector("#loader");
-  const skip = document.querySelector("#loaderSkip");
-  const progress = document.querySelector("#loaderProgress");
-  const progressTrack = loader.querySelector(".progress-track");
-  const percent = document.querySelector("#loaderPercent");
-  const status = document.querySelector("#loaderStatus");
-  const previewEveryRefresh = false;
-
-  if ((!previewEveryRefresh && sessionStorage.getItem("portfolio-booted") === "yes") || reduceMotion.matches) {
-    loader.remove();
+  // Start the fiber-optic preloader FIRST so `isFiberPreloaderActive()` is true
+  // when `navigate()` mounts the lightweight Hero DOM, deferring heavy 3D Spline
+  // WebGL parsing/shader compilation until the preloader finishes dissolving.
+  if (typeof window.runFiberPreloader === "function") {
+    window.runFiberPreloader({
+      onComplete: mountDeferredHeroRobot
+    });
+  } else {
+    const loader = document.querySelector("#loader");
+    if (loader) loader.remove();
     document.body.classList.remove("is-booting");
-    navigate();
-    return;
   }
-  if (!previewEveryRefresh) sessionStorage.setItem("portfolio-booted", "yes");
 
-  // ~3.2s organic pacing: each stage eases in, then breathes briefly before the next.
-  const stages = [
-    { start: 0, end: 1000, moveUntil: 780, from: 0, to: 32, message: "INITIALIZING INTERFACE" },
-    { start: 1000, end: 2000, moveUntil: 1780, from: 32, to: 68, message: "CALIBRATING VISUALS" },
-    { start: 2000, end: 2750, moveUntil: 2580, from: 68, to: 91, message: "COMPOSING LAYOUT" },
-    { start: 2750, end: 3200, moveUntil: 3200, from: 91, to: 100, message: "READY" }
-  ];
-  const progressDuration = 3200;
-  const start = performance.now();
-  let animationFrame;
-  let dismissTimer;
-  let isDismissing = false;
+  navigate();
 
-  const updateProgress = value => {
-    progress.style.width = `${value}%`;
-    percent.textContent = pad(value);
-    progressTrack.setAttribute("aria-valuenow", String(value));
-  };
-  const dismiss = () => {
-    if (isDismissing) return;
-    isDismissing = true;
-    cancelAnimationFrame(animationFrame);
-    window.clearTimeout(dismissTimer);
-    status.textContent = "READY";
-    updateProgress(100);
-    loader.classList.add("loader-done");
-    navigate();
-    window.setTimeout(() => document.body.classList.remove("is-booting"), 320);
-    window.setTimeout(() => loader.remove(), 1200);
-  };
-  skip.addEventListener("click", dismiss);
-
-  const tick = now => {
-    const elapsed = Math.min(now - start, progressDuration);
-    const stage = stages.find(item => elapsed < item.end) || stages[stages.length - 1];
-    const movement = Math.min(1, (elapsed - stage.start) / (stage.moveUntil - stage.start));
-    const eased = 1 - Math.pow(1 - movement, 3);
-    updateProgress(Math.round(stage.from + (stage.to - stage.from) * eased));
-    if (status.textContent !== stage.message) status.textContent = stage.message;
-    if (elapsed < progressDuration) animationFrame = requestAnimationFrame(tick);
-    else dismissTimer = window.setTimeout(dismiss, 500); // brief hold at 100%
-  };
-  animationFrame = requestAnimationFrame(tick);
+  // Bonus UX: clicking the top-left header brand while already on Home replays the intro
+  // at locked 60fps (pausing WebGL during replay, then restoring it cleanly after dissolve).
+  const headerBrand = header ? header.querySelector(".brand") : null;
+  if (headerBrand && typeof window.runFiberPreloader === "function") {
+    headerBrand.addEventListener("click", event => {
+      if (parseRoute().page !== "home") return;
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      document.body.classList.add("is-booting");
+      window.runFiberPreloader({
+        force: true,
+        onComplete: mountDeferredHeroRobot
+      });
+      navigate();
+    });
+  }
 }
 
 boot();
