@@ -1,6 +1,10 @@
 /* =========================================================================
    Content
    ========================================================================= */
+const ABOUT_PORTRAIT_SRC = "assets/images/profile/profile-about.jpeg";
+// Set to ABOUT_PORTRAIT_SRC if you want Home and About to share the same photo.
+const HERO_PORTRAIT_SRC = "assets/images/profile/profile-home.jpeg";
+
 const projects = [
   {
     number: "01",
@@ -153,7 +157,6 @@ const capabilities = [
 const gallery = [
   { image: "assets/photography/frame-01.jpeg", title: "Frame 01", category: "Landscape & Mood", lighting: "Available light; held soft to keep the scene calm.", mood: "Quiet, open, and observant.", story: "A small pause to notice the atmosphere around a place." },
   { image: "assets/photography/frame-02.jpeg", title: "Frame 02", category: "Candid & Street", lighting: "Natural ambient light with the moment left unposed.", mood: "Everyday movement, caught in passing.", story: "A candid detail that turns an ordinary scene into a memory." },
-  { image: "assets/photography/frame-03.jpg", title: "Frame 03", category: "Studio & Portrait", lighting: "Shaped light that draws attention to the subject.", mood: "Intentional, warm, and personal.", story: "Portraiture built around expression and connection." },
   { image: "assets/photography/frame-04.jpeg", title: "Frame 04", category: "Landscape & Mood", lighting: "The available light sets the contrast and pace.", mood: "A little cinematic, a little contemplative.", story: "A study in how light changes the feeling of a frame." },
   { image: "assets/photography/frame-05.jpeg", title: "Frame 05", category: "Candid & Street", lighting: "Natural light; framing follows the scene as it unfolds.", mood: "Unscripted and close to daily life.", story: "Visual notes from the in-between moments." },
   { image: "assets/photography/frame-06.jpeg", title: "Frame 06", category: "Studio & Portrait", lighting: "Controlled studio light for a clean, deliberate frame.", mood: "Thoughtful and expressive.", story: "A portrait shaped through composition, light, and attention." }
@@ -274,7 +277,7 @@ function heroSlide() {
             </div>
             <figure class="portrait-vignette tint">
               <span class="backlight" aria-hidden="true"></span>
-              <img src="assets/photography/frame-03.jpg" alt="Studio portrait photographed by Raffi" loading="eager">
+              <img src="${HERO_PORTRAIT_SRC}" alt="Portrait of Raffi" loading="eager">
               <figcaption class="mono">Behind the lens</figcaption>
             </figure>
           </aside>
@@ -422,7 +425,7 @@ function aboutPage() {
         <div class="about-story">
           <figure class="portrait-frame reveal">
             ${crosses(["tl", "br"])}
-            <div class="portrait-inner tint"><img src="assets/photography/frame-03.jpg" alt="Portrait photography by Raffi"></div>
+            <div class="portrait-inner tint"><img src="${ABOUT_PORTRAIT_SRC}" alt="Portrait of Raffi"></div>
             <figcaption>${pill("Raffi, behind the lens")}<span class="mono">Bandung · Indonesia</span></figcaption>
           </figure>
           <div class="story-main reveal d1">
@@ -599,7 +602,7 @@ function photographyPage() {
           ${photoFilters.map((filter, i) => `<button class="filter-pill ${i === 0 ? "active" : ""}" type="button" data-photo-filter="${filter}" aria-pressed="${i === 0}">${filter}</button>`).join("")}
         </div>
         <div class="darkroom">${gallery.map(photoTile).join("")}</div>
-        <div class="darkroom-note"><span class="mono">Darkroom · ${pad(gallery.length)} frames</span><span class="mono">Select a frame to inspect light &amp; mood</span></div>
+        <div class="darkroom-note"><span class="mono">Darkroom · ${pad(gallery.length)} ${gallery.length === 1 ? "frame" : "frames"}</span><span class="mono">Select a frame to inspect light &amp; mood</span></div>
       </div>
     </section>`;
 }
