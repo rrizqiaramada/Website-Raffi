@@ -806,6 +806,7 @@ body.is-booting [data-enter] { opacity: 0; transform: translateY(26px); filter: 
   border: 1px solid var(--glass-border);
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .9);
 }
+.portrait-vignette img, .portrait-inner img { object-position: center 18%; }
 .portrait-vignette figcaption { position: absolute; left: 14px; bottom: 12px; z-index: 2; color: var(--text-primary); }
 .portrait-vignette .backlight {
   position: absolute;
